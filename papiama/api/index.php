@@ -1,8 +1,10 @@
 <?php
 
+use App\Models\User;
 use Illuminate\Contracts\Console\Kernel as ConsoleKernel;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 
 define('LARAVEL_START', microtime(true));
 
@@ -18,10 +20,32 @@ foreach ([
     }
 }
 
-$sqlitePath = '/tmp/database.sqlite';
-$needsInit = ! file_exists($sqlitePath) || filesize($sqlitePath) === 0;
-if ($needsInit) {
-    touch($sqlitePath);
+$setEnv = static function (string $key, string $value): void {
+    putenv("{$key}={$value}");
+    $_ENV[$key] = $value;
+    $_SERVER[$key] = $value;
+};
+
+// Auto-detect Neon / Vercel Postgres URL; fall back to ephemeral SQLite if not connected yet
+$pgUrl = getenv('DB_URL')
+    ?: getenv('DATABASE_URL')
+    ?: getenv('POSTGRES_URL')
+    ?: getenv('POSTGRES_URL_NON_POOLING')
+    ?: '';
+
+$isPgsql = $pgUrl !== '' && (str_starts_with($pgUrl, 'postgres://') || str_starts_with($pgUrl, 'postgresql://'));
+
+if ($isPgsql) {
+    $setEnv('DB_CONNECTION', 'pgsql');
+    $setEnv('DB_URL', $pgUrl);
+    $setEnv('DB_SSLMODE', 'require');
+} else {
+    $sqlitePath = '/tmp/database.sqlite';
+    $setEnv('DB_CONNECTION', 'sqlite');
+    $setEnv('DB_DATABASE', $sqlitePath);
+    if (! file_exists($sqlitePath)) {
+        touch($sqlitePath);
+    }
 }
 
 require __DIR__.'/../vendor/autoload.php';
@@ -30,10 +54,20 @@ require __DIR__.'/../vendor/autoload.php';
 $app = require_once __DIR__.'/../bootstrap/app.php';
 $app->useStoragePath('/tmp/storage');
 
-if ($needsInit) {
+$markerFile = $isPgsql ? '/tmp/.pg_initialized' : '/tmp/.sqlite_initialized';
+if (! file_exists($markerFile)) {
     $kernel = $app->make(ConsoleKernel::class);
-    $kernel->call('migrate', ['--force' => true]);
-    $kernel->call('db:seed', ['--force' => true]);
+    $kernel->bootstrap();
+
+    if (! Schema::hasTable('users')) {
+        $kernel->call('migrate', ['--force' => true]);
+    }
+
+    if (User::query()->count() === 0) {
+        $kernel->call('db:seed', ['--force' => true]);
+    }
+
+    touch($markerFile);
 }
 
 $app->handleRequest(Request::capture());

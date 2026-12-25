@@ -239,6 +239,24 @@ class DummyDataSeeder extends Seeder
         if ($hashtagRecRows !== []) {
             DB::table('hashtag_recommendation')->insertOrIgnore($hashtagRecRows);
         }
+
+        if (DB::getDriverName() === 'pgsql') {
+            $tables = [
+                'users',
+                'instagram_accounts',
+                'account_metrics',
+                'categories',
+                'hashtags',
+                'posts',
+                'post_metrics',
+                'sync_logs',
+                'recommendations',
+            ];
+
+            foreach ($tables as $table) {
+                DB::statement("SELECT setval(pg_get_serial_sequence('{$table}', 'id'), COALESCE((SELECT MAX(id) FROM {$table}), 1), true)");
+            }
+        }
     }
 
     /** @return array<int, array<string, mixed>> */
