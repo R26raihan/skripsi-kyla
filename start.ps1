@@ -44,7 +44,12 @@ function Stop-All {
             if ($p -and -not $p.HasExited) { & taskkill /PID $p.Id /T /F | Out-Null }
         } catch { }
     }
-    Write-Host '[OK] Selesai. (MySQL tetap berjalan sebagai service Windows)'
+    if ($script:MysqlProc -and -not $script:MysqlProc.HasExited) {
+        try { & (Join-Path $script:MysqlBin 'mysqladmin.exe') -uroot shutdown 2>$null } catch { }
+        Write-Host '[OK] Selesai. (mysqld milik skrip ikut dimatikan)'
+    } else {
+        Write-Host '[OK] Selesai. (MySQL service tidak dimatikan)'
+    }
 }
 
 function Require-Command([string]$Name, [string]$Hint) {
@@ -53,12 +58,93 @@ function Require-Command([string]$Name, [string]$Hint) {
     }
 }
 
+$MysqlProc = $null
+$MysqlBin  = $null
+
+function Initialize-Laragon {
+    $lg = if ($env:LARAGON_DIR) { $env:LARAGON_DIR } else { 'C:\laragon' }
+    if (-not (Test-Path $lg)) { return }
+    $dirs = @()
+    foreach ($n in 'php', 'mysql', 'nodejs', 'composer') {
+        $d = Get-ChildItem (Join-Path $lg "bin\$n") -Directory -ErrorAction SilentlyContinue |
+            Sort-Object Name -Descending | Select-Object -First 1
+        if ($n -eq 'composer') { $dirs += (Join-Path $lg 'bin\composer') }
+        elseif ($d) {
+            if ($n -eq 'mysql') { $script:MysqlBin = Join-Path $d.FullName 'bin'; $dirs += $script:MysqlBin }
+            elseif ($n -eq 'nodejs') { $dirs += $d.FullName }
+            else { $dirs += $d.FullName }
+        }
+    }
+    foreach ($d in $dirs) { if ((Test-Path $d) -and ($env:Path -notlike "*$d*")) { $env:Path = "$d;$env:Path" } }
+
+    # Adminer bawaan Laragon sebagai pengganti phpMyAdmin
+    if (-not $env:PMA_DIR -and (Test-Path (Join-Path $lg 'etc\apps\adminer\index.php'))) {
+        $env:PMA_DIR = Join-Path $lg 'etc\apps\adminer'
+    }
+    $script:LaragonDir = $lg
+}
+
+# composer.lock butuh PHP >= 8.4.1; PHP dari winget (PHP.PHP.8.x) didahulukan dari PHP Laragon.
+function Initialize-WingetPhp {
+    $root = Join-Path $env:LOCALAPPDATA 'Microsoft\WinGet\Packages'
+    $d = Get-ChildItem $root -Directory -Filter 'PHP.PHP.*' -ErrorAction SilentlyContinue |
+        Where-Object { Test-Path (Join-Path $_.FullName 'php.exe') } |
+        Sort-Object Name -Descending | Select-Object -First 1
+    if ($d) { $env:Path = "$($d.FullName);$env:Path" }
+}
+
+# php.ini + ekstensi yang dibutuhkan Laravel (PHP hasil unduhan zip belum punya php.ini)
+function Initialize-PhpIni {
+    $php = Get-Command php -ErrorAction SilentlyContinue
+    if (-not $php) { return }
+    $phpDir = Split-Path $php.Source
+    $ini = Join-Path $phpDir 'php.ini'
+    if (-not (Test-Path $ini) -and (Test-Path (Join-Path $phpDir 'php.ini-development'))) {
+        $c = Get-Content (Join-Path $phpDir 'php.ini-development') -Raw
+        $c = $c -replace '(?m)^;\s*extension_dir\s*=\s*"ext"', 'extension_dir = "ext"'
+        foreach ($x in 'curl','fileinfo','gd','intl','mbstring','exif','openssl','pdo_mysql','pdo_sqlite','sqlite3','zip') {
+            $c = $c -replace "(?m)^;\s*extension=$x\s*$", "extension=$x"
+        }
+        Set-Content -Path $ini -Value $c -Encoding ASCII
+        Write-Host "    [OK] php.ini dibuat di $ini"
+    }
+}
+
+function Start-LaragonMysql {
+    if (-not $MysqlBin -or -not (Test-Path (Join-Path $MysqlBin 'mysqld.exe'))) { return }
+    $base = Split-Path $MysqlBin
+    $data = Join-Path $LaragonDir 'data\mysql-8'
+    if (-not (Test-Path (Join-Path $data 'mysql'))) {
+        Write-Host '    -> Inisialisasi data MySQL (sekali saja, root tanpa password)...'
+        if (Test-Path $data) { Remove-Item -Recurse -Force $data }
+        New-Item -ItemType Directory -Force -Path $data | Out-Null
+        $init = Start-Process (Join-Path $MysqlBin 'mysqld.exe') `
+            -ArgumentList '--initialize-insecure', "--basedir=`"$base`"", "--datadir=`"$data`"", '--console' `
+            -WindowStyle Hidden -Wait -PassThru `
+            -RedirectStandardOutput (Join-Path $TmpDir 'mysql-init.out.log') `
+            -RedirectStandardError  (Join-Path $TmpDir 'mysql-init.err.log')
+        if ($init.ExitCode -ne 0) { throw "Inisialisasi data MySQL gagal. Lihat $TmpDir\mysql-init.err.log" }
+    }
+    Write-Host '    -> Menyalakan mysqld milik Laragon...'
+    $script:MysqlProc = Start-Process (Join-Path $MysqlBin 'mysqld.exe') `
+        -ArgumentList "--basedir=$base", "--datadir=$data", '--port=3306', '--bind-address=127.0.0.1', '--console' `
+        -WindowStyle Hidden -PassThru `
+        -RedirectStandardOutput (Join-Path $TmpDir 'mysql.out.log') `
+        -RedirectStandardError  (Join-Path $TmpDir 'mysql.err.log')
+}
+
 try {
     Write-Host '============================================================'
     Write-Host 'Papiama Instagram Analytics - Auto Launcher (Windows)'
     Write-Host '============================================================'
 
-    Require-Command php      'Install PHP 8.2+ (XAMPP/Laragon/scoop) dan tambahkan ke PATH.'
+    Initialize-Laragon
+    Initialize-WingetPhp
+    Initialize-PhpIni
+    $phpVer = (& php -r 'echo PHP_VERSION;')
+    Write-Host "    PHP $phpVer ($((Get-Command php).Source))"
+
+    Require-Command php    'Install PHP 8.2+ (XAMPP/Laragon/scoop) dan tambahkan ke PATH.'
     Require-Command composer 'Install dari https://getcomposer.org'
     Require-Command npm      'Install Node.js dari https://nodejs.org'
 
@@ -79,9 +165,9 @@ try {
                 Write-Host "    [!] Gagal start service '$($svc.Name)' (coba jalankan PowerShell sebagai Administrator)."
             }
         } else {
-            Write-Host '    [!] Service MySQL/MariaDB tidak ditemukan. Jika pakai XAMPP/Laragon, start MySQL dari panelnya.'
+            Start-LaragonMysql
         }
-        Wait-Port 3306 20 | Out-Null
+        Wait-Port 3306 30 | Out-Null
     }
     if (-not (Test-PortOpen 3306)) {
         throw 'MySQL tidak aktif di port 3306. Nyalakan MySQL (XAMPP/Laragon/service) lalu jalankan ulang.'
@@ -189,6 +275,9 @@ echo \App\Models\User::count();
 
     # 5. Cloudflare Quick Tunnel
     Write-Host '5/5 Menjalankan Cloudflare Quick Tunnel...'
+    foreach ($cf in "${env:ProgramFiles(x86)}\cloudflared", "$env:ProgramFiles\cloudflared") {
+        if ((Test-Path "$cf\cloudflared.exe") -and ($env:Path -notlike "*$cf*")) { $env:Path = "$cf;$env:Path" }
+    }
     if (-not (Get-Command cloudflared -ErrorAction SilentlyContinue)) {
         throw 'cloudflared tidak ditemukan. Install: winget install Cloudflare.cloudflared'
     }
