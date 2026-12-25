@@ -53,6 +53,16 @@ cd /var/www/html
 # Ensure writable permissions
 chown -R www-data:www-data storage bootstrap/cache
 
+# Prepare SQLite database file if DB_CONNECTION=sqlite
+if [ "${DB_CONNECTION:-}" = "sqlite" ]; then
+    export DB_DATABASE="${DB_DATABASE:-/var/www/html/database/database.sqlite}"
+    mkdir -p "$(dirname "$DB_DATABASE")"
+    touch "$DB_DATABASE"
+    chown -R www-data:www-data "$(dirname "$DB_DATABASE")"
+    chmod 775 "$(dirname "$DB_DATABASE")"
+    chmod 664 "$DB_DATABASE"
+fi
+
 # Wait for database and run migrations
 echo "Menjalankan migrasi database (${DB_CONNECTION:-mysql})..."
 MAX_TRIES=15
@@ -94,6 +104,13 @@ php artisan config:clear
 php artisan config:cache
 php artisan route:cache
 php artisan view:cache
+
+# Ensure www-data owns SQLite database, storage & cache after root-run artisan commands
+if [ "${DB_CONNECTION:-}" = "sqlite" ] && [ -n "${DB_DATABASE:-}" ]; then
+    chown -R www-data:www-data "$(dirname "$DB_DATABASE")"
+    chmod 664 "$DB_DATABASE"
+fi
+chown -R www-data:www-data storage bootstrap/cache
 
 echo "Memulai Apache di port ${PORT}..."
 exec apache2-foreground

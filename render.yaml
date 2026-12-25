@@ -19,12 +19,11 @@ services:
         value: stderr
       - key: SEED_DUMMY_DATA
         value: "true"
-      - key: APP_KEY
-        generateValue: false
-        sync: false
-      - key: APP_URL
-        sync: false
       - key: DB_CONNECTION
-        value: mysql
-      - key: DB_URL
-        sync: false
+        value: sqlite
+      - key: DB_DATABASE
+        value: /var/www/html/database/database.sqlite
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
