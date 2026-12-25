@@ -1,5 +1,18 @@
-# Stage 1: PHP 8.4 + Apache + Composer dependencies
-FROM php:8.4-apache AS base
+# Stage 1: Build frontend assets (Tailwind CSS v4 + Vite)
+FROM node:22-alpine AS assets
+WORKDIR /app
+
+COPY papiama/package.json papiama/package-lock.json ./
+RUN npm ci
+
+COPY papiama/resources ./resources
+COPY papiama/app ./app
+COPY papiama/vite.config.js ./
+RUN mkdir -p storage/framework/views vendor/laravel/framework/src/Illuminate/Pagination/resources/views \
+    && npm run build
+
+# Stage 2: Production PHP 8.4 + Apache image
+FROM php:8.4-apache
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         git \
@@ -42,22 +55,6 @@ RUN composer install \
         --no-interaction \
         --prefer-dist \
         --optimize-autoloader
-
-# Stage 2: Build frontend assets (Tailwind CSS v4 + Vite) with full @source paths
-FROM node:22-alpine AS assets
-WORKDIR /app
-
-COPY papiama/package.json papiama/package-lock.json ./
-RUN npm ci
-
-COPY papiama/resources ./resources
-COPY papiama/app ./app
-COPY papiama/vite.config.js ./
-COPY --from=base /var/www/html/vendor/laravel/framework/src/Illuminate/Pagination/resources/views ./vendor/laravel/framework/src/Illuminate/Pagination/resources/views
-RUN mkdir -p storage/framework/views && npm run build
-
-# Stage 3: Final production image (PHP 8.4 + Apache serving /var/www/html/public)
-FROM base
 
 COPY --from=assets /app/public/build ./public/build
 RUN rm -f public/hot
