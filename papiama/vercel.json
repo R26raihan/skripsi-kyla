@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "mkdir -p storage/framework/views vendor/laravel/framework/src/Illuminate/Pagination/resources/views && npm run build",
-  "outputDirectory": "public",
+  "buildCommand": "mkdir -p storage/framework/views vendor/laravel/framework/src/Illuminate/Pagination/resources/views && npm run build && rm -rf dist && mkdir -p dist && cp -r public/build dist/build && cp public/favicon.ico public/robots.txt dist/",
+  "outputDirectory": "dist",
   "functions": {
     "api/index.php": {
       "runtime": "vercel-php@0.7.4"
