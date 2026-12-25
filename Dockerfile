@@ -69,14 +69,20 @@ RUN mkdir -p storage/framework/sessions \
              storage/framework/cache/data \
              storage/logs \
              bootstrap/cache \
-    && chown -R www-data:www-data storage bootstrap/cache \
-    && chmod -R 775 storage bootstrap/cache
+             database \
+             /var/run/apache2 \
+             /var/lock/apache2 \
+             /var/log/apache2 \
+    && touch /etc/apache2/ports.conf database/database.sqlite \
+    && chown -R www-data:www-data storage bootstrap/cache database \
+    && chmod -R 777 storage bootstrap/cache database /var/run/apache2 /var/lock/apache2 /var/log/apache2 \
+    && chmod 666 /etc/apache2/ports.conf
 
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN sed -i 's/\r$//' /usr/local/bin/entrypoint.sh \
     && chmod +x /usr/local/bin/entrypoint.sh
 
-ENV PORT=8080
-EXPOSE 8080
+ENV PORT=7860
+EXPOSE 7860
 
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]

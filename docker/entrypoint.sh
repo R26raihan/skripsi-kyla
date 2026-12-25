@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-export PORT="${PORT:-8080}"
+export PORT="${PORT:-7860}"
 
 # Configure Apache to listen on the platform-assigned $PORT (idempotent)
 printf "Listen %s\n" "$PORT" > /etc/apache2/ports.conf
@@ -32,6 +32,12 @@ if [ -z "${DB_URL:-}" ] && [ -z "${DB_HOST:-}" ] && [ -n "${MYSQLHOST:-}" ]; the
     export DB_PASSWORD="${MYSQLPASSWORD:-}"
 fi
 
+# Fallback to built-in SQLite when no external DB is configured (e.g. Hugging Face Spaces)
+if [ -z "${DB_CONNECTION:-}" ] && [ -z "${DB_URL:-}" ] && [ -z "${DB_HOST:-}" ]; then
+    export DB_CONNECTION="sqlite"
+    export DB_DATABASE="${DB_DATABASE:-/var/www/html/database/database.sqlite}"
+fi
+
 # Default production-friendly Laravel settings when not provided
 export APP_NAME="${APP_NAME:-Papiama Instagram Analytics}"
 export APP_ENV="${APP_ENV:-production}"
@@ -40,6 +46,8 @@ export APP_LOCALE="${APP_LOCALE:-id}"
 export APP_FALLBACK_LOCALE="${APP_FALLBACK_LOCALE:-en}"
 export LOG_CHANNEL="${LOG_CHANNEL:-stderr}"
 export SESSION_DRIVER="${SESSION_DRIVER:-database}"
+export SESSION_SAME_SITE="${SESSION_SAME_SITE:-none}"
+export SESSION_SECURE_COOKIE="${SESSION_SECURE_COOKIE:-true}"
 export CACHE_STORE="${CACHE_STORE:-database}"
 export QUEUE_CONNECTION="${QUEUE_CONNECTION:-database}"
 
@@ -50,17 +58,21 @@ fi
 
 cd /var/www/html
 
-# Ensure writable permissions
-chown -R www-data:www-data storage bootstrap/cache
+# Ensure writable permissions (skip chown when running as non-root, e.g. Hugging Face Spaces)
+if [ "$(id -u)" = "0" ]; then
+    chown -R www-data:www-data storage bootstrap/cache
+fi
 
 # Prepare SQLite database file if DB_CONNECTION=sqlite
 if [ "${DB_CONNECTION:-}" = "sqlite" ]; then
     export DB_DATABASE="${DB_DATABASE:-/var/www/html/database/database.sqlite}"
     mkdir -p "$(dirname "$DB_DATABASE")"
     touch "$DB_DATABASE"
-    chown -R www-data:www-data "$(dirname "$DB_DATABASE")"
-    chmod 775 "$(dirname "$DB_DATABASE")"
-    chmod 664 "$DB_DATABASE"
+    if [ "$(id -u)" = "0" ]; then
+        chown -R www-data:www-data "$(dirname "$DB_DATABASE")"
+    fi
+    chmod 777 "$(dirname "$DB_DATABASE")" || true
+    chmod 666 "$DB_DATABASE" || true
 fi
 
 # Wait for database and run migrations
@@ -106,11 +118,13 @@ php artisan route:cache
 php artisan view:cache
 
 # Ensure www-data owns SQLite database, storage & cache after root-run artisan commands
-if [ "${DB_CONNECTION:-}" = "sqlite" ] && [ -n "${DB_DATABASE:-}" ]; then
-    chown -R www-data:www-data "$(dirname "$DB_DATABASE")"
-    chmod 664 "$DB_DATABASE"
+if [ "$(id -u)" = "0" ]; then
+    if [ "${DB_CONNECTION:-}" = "sqlite" ] && [ -n "${DB_DATABASE:-}" ]; then
+        chown -R www-data:www-data "$(dirname "$DB_DATABASE")"
+        chmod 666 "$DB_DATABASE"
+    fi
+    chown -R www-data:www-data storage bootstrap/cache
 fi
-chown -R www-data:www-data storage bootstrap/cache
 
 echo "Memulai Apache di port ${PORT}..."
 exec apache2-foreground
