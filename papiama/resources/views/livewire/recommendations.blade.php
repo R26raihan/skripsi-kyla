@@ -38,12 +38,15 @@
         <button
             type="button"
             wire:click="generateDemo"
-            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-stone-border bg-white hover:bg-stone-50 text-xs font-semibold text-stone-800 transition cursor-pointer shrink-0"
+            wire:loading.attr="disabled"
+            wire:target="generateDemo"
+            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-stone-border bg-white hover:bg-stone-50 disabled:opacity-60 text-xs font-semibold text-stone-800 transition cursor-pointer shrink-0"
         >
             <svg class="w-4 h-4 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
             </svg>
-            Hitung Ulang Rekomendasi
+            <span wire:loading.remove wire:target="generateDemo">Hitung Rekomendasi dari Data Ada</span>
+            <span wire:loading wire:target="generateDemo">Menghitung...</span>
         </button>
     </div>
 

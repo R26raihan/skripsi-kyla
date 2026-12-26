@@ -271,4 +271,18 @@ class UiRoutesTest extends TestCase
         $this->get('/analisis')->assertOk();
         $this->get('/rekomendasi')->assertOk();
     }
+
+    public function test_recommendations_can_be_generated_instantly_from_existing_posts(): void
+    {
+        $this->withSession(['papiama_user' => $this->analis]);
+
+        \App\Models\Recommendation::query()->delete();
+
+        Livewire::test(Recommendations::class)
+            ->call('generateDemo')
+            ->assertSee('Berhasil menghasilkan')
+            ->assertSee('rekomendasi instan');
+
+        $this->assertGreaterThanOrEqual(2, \App\Models\Recommendation::count());
+    }
 }

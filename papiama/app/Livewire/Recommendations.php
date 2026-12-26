@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Services\DummyAnalyticsService;
+use App\Services\RecommendationEngineService;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -33,9 +34,10 @@ class Recommendations extends Component
         $this->toastMessage = "Rekomendasi berhasil {$label} oleh {$reviewer}.";
     }
 
-    public function generateDemo(): void
+    public function generateDemo(DummyAnalyticsService $analytics, RecommendationEngineService $engine): void
     {
-        $this->toastMessage = 'Mesin rekomendasi dijalankan atas data 90 hari terakhir: belum ada ide baru di luar 3 rekomendasi aktif (aturan anti-duplikat 14 hari).';
+        $result = $engine->generateFromExistingData($analytics);
+        $this->toastMessage = $result['message'];
     }
 
     public function render(DummyAnalyticsService $service)
