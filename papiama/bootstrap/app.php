@@ -22,6 +22,22 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        $exceptions->report(function (\Throwable $e) {
+            if (getenv('VERCEL') || env('VERCEL')) {
+                $frames = array_slice(explode("\n", $e->getTraceAsString()), 0, 8);
+                error_log(sprintf(
+                    "[PAPIAMA_ERROR] %s: %s (%s:%d)\n%s",
+                    $e::class,
+                    $e->getMessage(),
+                    $e->getFile(),
+                    $e->getLine(),
+                    implode("\n", $frames),
+                ));
+
+                return false;
+            }
+        });
+
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
