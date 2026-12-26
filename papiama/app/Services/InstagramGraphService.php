@@ -328,18 +328,19 @@ class InstagramGraphService
             $since = now('Asia/Jakarta')->subDays(28)->startOfDay()->timestamp;
             $until = now('Asia/Jakarta')->endOfDay()->timestamp;
 
-            $resp = Http::timeout(15)
+            // 1. Time-series harian: reach & follower_count
+            $seriesResp = Http::timeout(15)
                 ->acceptJson()
                 ->get("{$baseUrl}/{$target}/insights", [
-                    'metric' => 'reach,views,profile_views,website_clicks,follower_count',
+                    'metric' => 'reach,follower_count',
                     'period' => 'day',
                     'since' => $since,
                     'until' => $until,
                     'access_token' => $token,
                 ]);
 
-            if ($resp->ok()) {
-                foreach ((array) $resp->json('data', []) as $series) {
+            if ($seriesResp->ok()) {
+                foreach ((array) $seriesResp->json('data', []) as $series) {
                     $metricName = (string) ($series['name'] ?? '');
                     foreach ((array) ($series['values'] ?? []) as $point) {
                         if (empty($point['end_time'])) {
@@ -347,6 +348,28 @@ class InstagramGraphService
                         }
                         $date = Carbon::parse($point['end_time'])->timezone('Asia/Jakarta')->toDateString();
                         $byDate[$date][$metricName] = (int) ($point['value'] ?? 0);
+                    }
+                }
+            }
+
+            // 2. Total-value periode: views, profile_views, website_clicks (wajib metric_type=total_value di Graph API v22+)
+            $totalsResp = Http::timeout(15)
+                ->acceptJson()
+                ->get("{$baseUrl}/{$target}/insights", [
+                    'metric' => 'views,profile_views,website_clicks',
+                    'period' => 'day',
+                    'metric_type' => 'total_value',
+                    'since' => $since,
+                    'until' => $until,
+                    'access_token' => $token,
+                ]);
+
+            if ($totalsResp->ok()) {
+                foreach ((array) $totalsResp->json('data', []) as $row) {
+                    $metricName = (string) ($row['name'] ?? '');
+                    $val = data_get($row, 'total_value.value');
+                    if ($metricName !== '' && is_numeric($val)) {
+                        $byDate[$today][$metricName] = (int) $val;
                     }
                 }
             }
