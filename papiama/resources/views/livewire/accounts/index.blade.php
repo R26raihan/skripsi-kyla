@@ -73,8 +73,14 @@
                 </div>
 
                 <div class="mt-5 pt-4 border-t border-stone-100 flex flex-wrap gap-2">
-                    <button type="button" wire:click="syncNow({{ $acc['id'] }})" class="flex-1 px-3 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-semibold transition cursor-pointer">Sinkron Sekarang</button>
-                    <button type="button" wire:click="testConnection({{ $acc['id'] }})" class="px-3 py-2 rounded-xl border border-stone-border hover:bg-stone-50 text-xs font-semibold text-stone-700 transition cursor-pointer">Tes Koneksi</button>
+                    <button type="button" wire:click="syncNow({{ $acc['id'] }})" wire:loading.attr="disabled" wire:target="syncNow({{ $acc['id'] }})" class="flex-1 px-3 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 disabled:opacity-60 text-white text-xs font-semibold transition cursor-pointer">
+                        <span wire:loading.remove wire:target="syncNow({{ $acc['id'] }})">Sinkron Sekarang</span>
+                        <span wire:loading wire:target="syncNow({{ $acc['id'] }})">Menyinkronkan...</span>
+                    </button>
+                    <button type="button" wire:click="testConnection({{ $acc['id'] }})" wire:loading.attr="disabled" wire:target="testConnection({{ $acc['id'] }})" class="px-3 py-2 rounded-xl border border-stone-border hover:bg-stone-50 disabled:opacity-60 text-xs font-semibold text-stone-700 transition cursor-pointer">
+                        <span wire:loading.remove wire:target="testConnection({{ $acc['id'] }})">Tes Koneksi</span>
+                        <span wire:loading wire:target="testConnection({{ $acc['id'] }})">Mengecek...</span>
+                    </button>
                     <button type="button" wire:click="openEdit({{ $acc['id'] }})" class="px-3 py-2 rounded-xl border border-stone-border hover:bg-stone-50 text-xs font-semibold text-stone-700 transition cursor-pointer">Edit</button>
                 </div>
             </div>

@@ -2,7 +2,9 @@
 
 namespace App\Livewire\Accounts;
 
+use App\Models\InstagramAccount;
 use App\Services\DummyAnalyticsService;
+use App\Services\InstagramGraphService;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -121,19 +123,63 @@ class Index extends Component
         $this->toastMessage = 'Status sinkronisasi akun diperbarui.';
     }
 
-    public function testConnection(int $id, DummyAnalyticsService $service): void
+    public function testConnection(int $id, DummyAnalyticsService $service, InstagramGraphService $graph): void
     {
-        $account = $service->getAccounts()->firstWhere('id', $id);
-        if (! $account) {
+        $model = InstagramAccount::query()->find($id);
+        if (! $model) {
             return;
         }
 
+        $token = '';
+        try {
+            $token = (string) $model->access_token;
+        } catch (\Throwable) {
+            $token = '';
+        }
+
+        if ($graph->isRealToken($token)) {
+            $result = $graph->testConnection($model);
+            if ($result['ok']) {
+                $followers = $result['profile']['followers_count'] ?? null;
+                $username = $result['profile']['username'] ?? $model->username;
+                $this->toastType = 'success';
+                $this->toastMessage = "Koneksi Instagram Graph API berhasil untuk @{$username}"
+                    .($followers !== null ? ' ('.number_format((int) $followers, 0, ',', '.').' followers).' : '.');
+            } else {
+                $this->toastType = 'error';
+                $this->toastMessage = $result['error'] ?? 'Koneksi ke Instagram Graph API gagal.';
+            }
+
+            return;
+        }
+
+        $account = $service->getAccounts()->firstWhere('id', $id);
         $this->toastType = 'success';
         $this->toastMessage = "Koneksi ke Instagram Graph API (mock) untuk @{$account['username']} berhasil — profil & izin insight terbaca.";
     }
 
-    public function syncNow(int $id, DummyAnalyticsService $service): void
+    public function syncNow(int $id, DummyAnalyticsService $service, InstagramGraphService $graph): void
     {
+        $model = InstagramAccount::query()->find($id);
+        if (! $model) {
+            return;
+        }
+
+        $token = '';
+        try {
+            $token = (string) $model->access_token;
+        } catch (\Throwable) {
+            $token = '';
+        }
+
+        if ($graph->isRealToken($token)) {
+            $result = $graph->syncAccount($model, $service);
+            $this->toastType = $result['ok'] ? 'success' : 'error';
+            $this->toastMessage = $result['message'];
+
+            return;
+        }
+
         $account = $service->getAccounts()->firstWhere('id', $id);
         if (! $account) {
             return;

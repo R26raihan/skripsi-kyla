@@ -180,4 +180,70 @@ class UiRoutesTest extends TestCase
             ->assertSee('Reels unggul signifikan dalam 90 hari terakhir.')
             ->assertSee('Perbanyak Reels');
     }
+
+    public function test_instagram_graph_sync_works_with_real_token_format(): void
+    {
+        $this->withSession(['papiama_user' => $this->admin]);
+
+        Http::fake([
+            'graph.instagram.com/v22.0/me?*' => Http::response([
+                'id' => '17841499999999999',
+                'username' => 'papiama_real',
+                'name' => 'Papiama Official',
+                'followers_count' => 15200,
+                'media_count' => 1,
+            ], 200),
+            'graph.instagram.com/v22.0/me/media*' => Http::response([
+                'data' => [[
+                    'id' => '18000099999999999',
+                    'caption' => 'Menu baru ayam pedas #menubaru #pedas',
+                    'media_type' => 'VIDEO',
+                    'media_product_type' => 'REELS',
+                    'permalink' => 'https://www.instagram.com/reel/REAL001/',
+                    'thumbnail_url' => 'https://example.com/thumb.jpg',
+                    'timestamp' => '2026-12-26T10:00:00+0000',
+                    'like_count' => 450,
+                    'comments_count' => 32,
+                ]],
+            ], 200),
+            'graph.instagram.com/v22.0/18000099999999999/insights*' => Http::response([
+                'data' => [
+                    ['name' => 'views', 'values' => [['value' => 12500]]],
+                    ['name' => 'reach', 'values' => [['value' => 9800]]],
+                    ['name' => 'saved', 'values' => [['value' => 120]]],
+                    ['name' => 'shares', 'values' => [['value' => 85]]],
+                ],
+            ], 200),
+            'graph.instagram.com/v22.0/me/insights*' => Http::response([
+                'data' => [
+                    ['name' => 'reach', 'values' => [['value' => 4200, 'end_time' => '2026-12-26T08:00:00+0000']]],
+                    ['name' => 'views', 'values' => [['value' => 6100, 'end_time' => '2026-12-26T08:00:00+0000']]],
+                ],
+            ], 200),
+        ]);
+
+        Livewire::test(AccountsIndex::class)
+            ->call('openCreate')
+            ->set('username', 'papiama_real')
+            ->set('igUserId', '17841499999999999')
+            ->set('accessToken', 'IGAAFakeRealToken1234567890')
+            ->call('save')
+            ->assertHasNoErrors();
+
+        $account = \App\Models\InstagramAccount::query()->where('username', 'papiama_real')->firstOrFail();
+
+        Livewire::test(AccountsIndex::class)
+            ->call('testConnection', $account->id)
+            ->assertSet('toastType', 'success')
+            ->assertSee('15.200 followers')
+            ->call('syncNow', $account->id)
+            ->assertSet('toastType', 'success')
+            ->assertSee('1 postingan');
+
+        $this->assertDatabaseHas('posts', [
+            'ig_media_id' => '18000099999999999',
+            'format' => 'reels',
+            'views' => 12500,
+        ]);
+    }
 }
