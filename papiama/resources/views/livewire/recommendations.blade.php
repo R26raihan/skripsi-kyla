@@ -115,7 +115,7 @@
                     <div x-show="openRefs" x-collapse class="mt-2.5 grid grid-cols-1 md:grid-cols-3 gap-2.5" style="display: none;">
                         @foreach($rec['reference_posts'] as $ref)
                             <a href="{{ route('posts.show', $ref['id']) }}" class="flex items-center gap-2.5 p-2.5 rounded-xl border border-stone-border hover:border-brand-300 hover:bg-brand-50/30 transition">
-                                <img src="{{ $ref['thumbnail_url'] }}" alt="" class="w-10 h-10 rounded-lg object-cover shrink-0">
+                                <img src="{{ $ref['thumbnail_url'] }}" alt="" referrerpolicy="no-referrer" class="w-10 h-10 rounded-lg object-cover shrink-0">
                                 <div class="min-w-0">
                                     <p class="text-xs font-semibold text-stone-900 truncate">{{ $ref['title'] }}</p>
                                     <p class="text-[11px] text-stone-500 tabular-nums">

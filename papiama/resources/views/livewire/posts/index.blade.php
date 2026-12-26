@@ -107,7 +107,7 @@
             @forelse($posts as $post)
                 <a href="{{ route('posts.show', $post['id']) }}" wire:key="post-{{ $post['id'] }}" class="group bg-white rounded-2xl border border-stone-border overflow-hidden shadow-2xs hover:border-brand-300 hover:shadow-md transition">
                     <div class="relative aspect-square bg-stone-100">
-                        <img src="{{ $post['thumbnail_url'] }}" alt="" loading="lazy" class="w-full h-full object-cover">
+                        <img src="{{ $post['thumbnail_url'] }}" alt="" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover">
                         <x-format-badge :format="$post['format']" class="absolute top-2 left-2 shadow-xs" />
                         <span class="absolute top-2 right-2 px-2 py-0.5 rounded-lg text-[11px] font-bold tabular-nums bg-white/95 text-brand-700 shadow-xs">★ {{ Fmt::decimal($post['score'], 0) }}</span>
                         <div class="absolute inset-0 bg-stone-900/55 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-4 text-white text-xs font-semibold tabular-nums">
@@ -160,7 +160,7 @@
                             <tr class="hover:bg-stone-50/80 transition" wire:key="row-{{ $post['id'] }}">
                                 <td class="py-3 px-4">
                                     <a href="{{ route('posts.show', $post['id']) }}" class="flex items-center gap-3 group">
-                                        <img src="{{ $post['thumbnail_url'] }}" alt="" class="w-11 h-11 rounded-xl object-cover bg-stone-100 shrink-0">
+                                        <img src="{{ $post['thumbnail_url'] }}" alt="" referrerpolicy="no-referrer" class="w-11 h-11 rounded-xl object-cover bg-stone-100 shrink-0">
                                         <div class="min-w-0">
                                             <p class="text-xs font-semibold text-stone-900 group-hover:text-brand-600 truncate max-w-[240px]">{{ $post['title'] }}</p>
                                             <div class="flex flex-wrap gap-1 mt-1">

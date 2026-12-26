@@ -86,7 +86,7 @@ class InstagramGraphService
             'username' => $profile['username'] ?? null,
             'name' => $profile['name'] ?? ($profile['username'] ?? null),
             'profile_picture_url' => isset($profile['profile_picture_url'])
-                ? mb_substr((string) $profile['profile_picture_url'], 0, 500)
+                ? (string) $profile['profile_picture_url']
                 : null,
         ], fn ($v) => $v !== null && $v !== '');
 
@@ -154,15 +154,18 @@ class InstagramGraphService
             return ['ok' => false, 'posts_synced' => 0, 'metrics_synced' => 0, 'message' => $msg];
         }
 
-        $items = (array) ($mediaResp->json('data') ?? []);
+        $items = array_values(array_filter(
+            (array) ($mediaResp->json('data') ?? []),
+            fn ($item) => ! empty($item['id'])
+        ));
         $postsSynced = 0;
         $metricsSynced = 0;
+        $insightsAvailable = 0;
+
+        // Ambil insight postingan secara paralel (batch 10) agar cepat & anti-timeout di Vercel
+        $insightsByMediaId = $this->fetchMediaInsightsBatch($baseUrl, $items, $token);
 
         foreach ($items as $item) {
-            if (empty($item['id'])) {
-                continue;
-            }
-
             $mediaId = (string) $item['id'];
             $mediaType = in_array($item['media_type'] ?? '', ['IMAGE', 'VIDEO', 'CAROUSEL_ALBUM'], true)
                 ? $item['media_type']
@@ -183,11 +186,14 @@ class InstagramGraphService
 
             $thumbnail = $item['thumbnail_url'] ?? $item['media_url'] ?? null;
             if ($thumbnail !== null) {
-                $thumbnail = mb_substr((string) $thumbnail, 0, 500);
+                $thumbnail = (string) $thumbnail;
             }
 
-            // Ambil insight per postingan (graceful fallback bila metric tidak tersedia)
-            $insights = $this->fetchMediaInsights($baseUrl, $mediaId, $token, $format === 'reels');
+            $insights = $insightsByMediaId[$mediaId] ?? [];
+            if (! empty($insights)) {
+                $insightsAvailable++;
+            }
+
             $likes = (int) ($insights['likes'] ?? $item['like_count'] ?? 0);
             $comments = (int) ($insights['comments'] ?? $item['comments_count'] ?? 0);
             $shares = (int) ($insights['shares'] ?? 0);
@@ -247,7 +253,10 @@ class InstagramGraphService
 
         $account->update(['last_synced_at' => now('Asia/Jakarta')]);
 
-        $msg = "Sinkronisasi Graph API berhasil: {$postsSynced} postingan, {$metricsSynced} metrik postingan, {$accountMetricsSynced} hari metrik akun.";
+        $msg = "Sinkronisasi Graph API berhasil: {$postsSynced} postingan, {$insightsAvailable} insight postingan terbaca, {$accountMetricsSynced} hari metrik akun.";
+        if ($postsSynced > 0 && $insightsAvailable === 0) {
+            $msg .= ' (Catatan: views/reach bernilai 0 — pastikan token memiliki izin instagram_manage_insights.)';
+        }
         $this->logSync($account, 'berhasil', $postsSynced, $metricsSynced, $msg, $startedAt);
 
         return [
@@ -258,48 +267,51 @@ class InstagramGraphService
         ];
     }
 
-    /** @return array<string, int> */
-    private function fetchMediaInsights(string $baseUrl, string $mediaId, string $token, bool $isReels): array
+    /**
+     * Ambil insight postingan secara paralel per batch 10 agar cepat di serverless.
+     *
+     * @param  list<array<string, mixed>>  $items
+     * @return array<string, array<string, int>>
+     */
+    private function fetchMediaInsightsBatch(string $baseUrl, array $items, string $token): array
     {
-        $metrics = $isReels
-            ? 'views,reach,saved,shares,ig_reels_avg_watch_time'
-            : 'views,reach,saved,shares';
+        $results = [];
 
-        try {
-            $resp = Http::timeout(10)
-                ->acceptJson()
-                ->get("{$baseUrl}/{$mediaId}/insights", [
-                    'metric' => $metrics,
-                    'access_token' => $token,
-                ]);
+        foreach (array_chunk($items, 10) as $chunk) {
+            $responses = Http::pool(function ($pool) use ($chunk, $baseUrl, $token) {
+                foreach ($chunk as $item) {
+                    $mediaId = (string) $item['id'];
+                    $pool->as($mediaId)
+                        ->timeout(10)
+                        ->acceptJson()
+                        ->get("{$baseUrl}/{$mediaId}/insights", [
+                            'metric' => 'views,reach,saved,shares',
+                            'access_token' => $token,
+                        ]);
+                }
+            });
 
-            if ($resp->failed() && $isReels) {
-                // Retry tanpa ig_reels_avg_watch_time bila tidak didukung
-                $resp = Http::timeout(10)
-                    ->acceptJson()
-                    ->get("{$baseUrl}/{$mediaId}/insights", [
-                        'metric' => 'views,reach,saved,shares',
-                        'access_token' => $token,
-                    ]);
-            }
+            foreach ($chunk as $item) {
+                $mediaId = (string) $item['id'];
+                $resp = $responses[$mediaId] ?? null;
 
-            if ($resp->failed()) {
-                return [];
-            }
-
-            $out = [];
-            foreach ((array) $resp->json('data', []) as $row) {
-                $name = (string) ($row['name'] ?? '');
-                $val = data_get($row, 'values.0.value');
-                if ($name !== '' && is_numeric($val)) {
-                    $out[$name] = (int) $val;
+                if ($resp instanceof \Illuminate\Http\Client\Response && $resp->ok()) {
+                    $out = [];
+                    foreach ((array) $resp->json('data', []) as $row) {
+                        $name = (string) ($row['name'] ?? '');
+                        $val = data_get($row, 'values.0.value');
+                        if ($name !== '' && is_numeric($val)) {
+                            $out[$name] = (int) $val;
+                        }
+                    }
+                    $results[$mediaId] = $out;
+                } else {
+                    $results[$mediaId] = [];
                 }
             }
-
-            return $out;
-        } catch (\Throwable) {
-            return [];
         }
+
+        return $results;
     }
 
     private function syncAccountInsights(

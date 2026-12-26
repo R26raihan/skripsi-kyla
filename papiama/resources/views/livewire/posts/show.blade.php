@@ -40,7 +40,7 @@
     <div class="bg-white rounded-2xl border border-stone-border p-5 sm:p-6 shadow-2xs">
         <div class="flex flex-col md:flex-row gap-6">
             <div class="relative w-full md:w-60 shrink-0">
-                <img src="{{ $post['thumbnail_url'] }}" alt="" class="w-full aspect-square rounded-2xl object-cover bg-stone-100">
+                <img src="{{ $post['thumbnail_url'] }}" alt="" referrerpolicy="no-referrer" class="w-full aspect-square rounded-2xl object-cover bg-stone-100">
                 <x-format-badge :format="$post['format']" class="absolute top-2.5 left-2.5 shadow-xs" />
             </div>
 

@@ -31,7 +31,7 @@
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-3">
             @if($account)
-                <img src="{{ $account['profile_picture_url'] }}" alt="{{ '@'.$account['username'] }}" class="w-10 h-10 rounded-full object-cover ring-2 ring-offset-2 ring-pink-400">
+                <img src="{{ $account['profile_picture_url'] }}" alt="{{ '@'.$account['username'] }}" referrerpolicy="no-referrer" class="w-10 h-10 rounded-full object-cover ring-2 ring-offset-2 ring-pink-400">
             @endif
             <div>
                 <p class="text-sm font-bold text-stone-900">{{ '@'.($account['username'] ?? 'papiama') }}</p>
@@ -193,7 +193,7 @@
                                 <td class="py-3 pr-3 text-xs font-bold text-stone-400 tabular-nums">{{ $idx + 1 }}</td>
                                 <td class="py-3 px-3">
                                     <a href="{{ route('posts.show', $item['id']) }}" class="flex items-center gap-3 group">
-                                        <img src="{{ $item['thumbnail_url'] }}" alt="" class="w-9 h-9 rounded-lg object-cover bg-stone-100 shrink-0">
+                                        <img src="{{ $item['thumbnail_url'] }}" alt="" referrerpolicy="no-referrer" class="w-9 h-9 rounded-lg object-cover bg-stone-100 shrink-0">
                                         <div class="min-w-0">
                                             <p class="text-xs font-semibold text-stone-900 group-hover:text-brand-600 truncate max-w-[220px] sm:max-w-xs">{{ $item['title'] }}</p>
                                             <p class="text-[11px] text-stone-400">{{ $item['category']['name'] ?? 'Belum dikategorikan' }} · {{ Fmt::dateShort($item['posted_at']) }}</p>

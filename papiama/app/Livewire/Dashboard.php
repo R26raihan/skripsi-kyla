@@ -22,8 +22,16 @@ class Dashboard extends Component
 
     public function render(DummyAnalyticsService $service)
     {
+        $accounts = $service->getAccounts();
+        $activeAccount = $accounts
+            ->filter(fn (array $a) => ! empty($a['last_synced_at']))
+            ->sortByDesc('last_synced_at')
+            ->first()
+            ?? $accounts->firstWhere('is_active', true)
+            ?? $accounts->first();
+
         return view('livewire.dashboard', [
-            'account' => $service->getAccounts()->first(),
+            'account' => $activeAccount,
             'summary' => $service->getDashboardSummary($this->period),
             'trend' => $service->getDailyTrend($this->period),
             'topPosts' => $service->getTopPosts($this->period, 5),

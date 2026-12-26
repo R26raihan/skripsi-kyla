@@ -109,7 +109,9 @@ class Index extends Component
                 'is_active' => $this->isActive,
                 'last_synced_at' => null,
             ]);
-            $this->toastMessage = "Akun @{$this->username} berhasil dihubungkan (simulasi — data dummy hanya tersedia untuk @papiama).";
+            $this->toastMessage = app(InstagramGraphService::class)->isRealToken($rawToken)
+                ? "Akun @{$this->username} berhasil dihubungkan. Klik 'Tes Koneksi' atau 'Sinkron Sekarang' untuk menarik data asli."
+                : "Akun @{$this->username} berhasil dihubungkan (simulasi — data dummy hanya tersedia untuk @papiama).";
         }
 
         $service->saveAccounts($accounts);

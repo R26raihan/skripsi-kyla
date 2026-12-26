@@ -44,7 +44,7 @@
                 <div class="flex items-start justify-between gap-3">
                     <div class="flex items-center gap-3.5">
                         <div class="p-0.5 rounded-full bg-gradient-to-tr from-amber-400 via-pink-500 to-purple-600">
-                            <img src="{{ $acc['profile_picture_url'] }}" alt="" class="w-14 h-14 rounded-full object-cover border-2 border-white">
+                            <img src="{{ $acc['profile_picture_url'] }}" alt="" referrerpolicy="no-referrer" class="w-14 h-14 rounded-full object-cover border-2 border-white">
                         </div>
                         <div>
                             <h2 class="text-base font-bold text-stone-900">{{ '@'.$acc['username'] }}</h2>
