@@ -123,7 +123,9 @@ class DummyAnalyticsService
                     'username' => $a->username,
                     'name' => $a->name,
                     'profile_picture_url' => $a->profile_picture_url,
-                    'token_masked' => '••••'.substr($rawToken !== '' ? $rawToken : '0000', -4),
+                    'token_masked' => strlen($rawToken) > 10
+                        ? substr($rawToken, 0, 6).'…'.substr($rawToken, -6)
+                        : '••••'.substr($rawToken !== '' ? $rawToken : '0000', -4),
                     'token_expires_at' => $expires?->toIso8601String(),
                     'token_days_left' => $expires ? (int) floor($anchorStart->diffInDays($expires, false)) : null,
                     'is_active' => (bool) $a->is_active,

@@ -114,6 +114,96 @@
         </div>
     </div>
 
+    @if($lastSyncDetail)
+        <div class="bg-white rounded-2xl border border-stone-border p-5 shadow-2xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-brand-700">Detail Log Sinkronisasi Langsung</p>
+                    <h3 class="text-sm font-bold text-stone-900">
+                        {{ '@'.$lastSyncDetail['username'] }} · {{ $lastSyncDetail['synced_at'] ?? '' }}
+                    </h3>
+                </div>
+                <button type="button" wire:click="$set('lastSyncDetail', null)" class="text-xs text-stone-400 hover:text-stone-700 font-semibold cursor-pointer">
+                    Tutup
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+                <div class="rounded-xl bg-stone-50 border border-stone-200/70 p-3">
+                    <p class="text-stone-500">Postingan</p>
+                    <p class="text-base font-bold text-stone-900 tabular-nums mt-0.5">{{ $lastSyncDetail['posts_synced'] ?? 0 }}</p>
+                </div>
+                <div class="rounded-xl bg-stone-50 border border-stone-200/70 p-3">
+                    <p class="text-stone-500">Insight Terbaca</p>
+                    <p class="text-base font-bold {{ ($lastSyncDetail['insights_available'] ?? 0) > 0 ? 'text-emerald-700' : 'text-amber-700' }} tabular-nums mt-0.5">
+                        {{ $lastSyncDetail['insights_available'] ?? 0 }}/{{ $lastSyncDetail['posts_synced'] ?? 0 }}
+                    </p>
+                </div>
+                <div class="rounded-xl bg-stone-50 border border-stone-200/70 p-3">
+                    <p class="text-stone-500">Followers</p>
+                    <p class="text-base font-bold text-stone-900 tabular-nums mt-0.5">{{ Fmt::number($lastSyncDetail['followers_count'] ?? 0) }}</p>
+                </div>
+                <div class="rounded-xl bg-stone-50 border border-stone-200/70 p-3">
+                    <p class="text-stone-500">Views Akun (28h)</p>
+                    <p class="text-base font-bold text-stone-900 tabular-nums mt-0.5">{{ Fmt::number($lastSyncDetail['account_totals']['views'] ?? 0) }}</p>
+                </div>
+                <div class="rounded-xl bg-stone-50 border border-stone-200/70 p-3">
+                    <p class="text-stone-500">Kunjungan Profil</p>
+                    <p class="text-base font-bold text-stone-900 tabular-nums mt-0.5">{{ Fmt::number($lastSyncDetail['account_totals']['profile_views'] ?? 0) }}</p>
+                </div>
+            </div>
+
+            @if(! empty($lastSyncDetail['insight_error']))
+                <div class="rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-800">
+                    <strong>Error Insight Postingan (Meta API):</strong> {{ $lastSyncDetail['insight_error'] }}
+                </div>
+            @endif
+
+            @if(! empty($lastSyncDetail['account_insight_error']))
+                <div class="rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-800">
+                    <strong>Error Insight Akun (Meta API):</strong> {{ $lastSyncDetail['account_insight_error'] }}
+                </div>
+            @endif
+
+            @if(! empty($lastSyncDetail['items']))
+                <div class="overflow-x-auto border border-stone-200/80 rounded-xl">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-stone-50 border-b border-stone-200 text-[11px] font-semibold uppercase text-stone-500">
+                                <th class="py-2.5 px-3">Postingan</th>
+                                <th class="py-2.5 px-3">Format</th>
+                                <th class="py-2.5 px-3">Tanggal</th>
+                                <th class="py-2.5 px-3 text-right">Views</th>
+                                <th class="py-2.5 px-3 text-right">Reach</th>
+                                <th class="py-2.5 px-3 text-right">Likes</th>
+                                <th class="py-2.5 px-3 text-right">Komen</th>
+                                <th class="py-2.5 px-3 text-right">Share</th>
+                                <th class="py-2.5 px-3 text-right">Save</th>
+                                <th class="py-2.5 px-3 text-right">ER</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-100">
+                            @foreach($lastSyncDetail['items'] as $row)
+                                <tr class="hover:bg-stone-50/70">
+                                    <td class="py-2 px-3 font-medium text-stone-900 max-w-[240px] truncate">{{ $row['title'] }}</td>
+                                    <td class="py-2 px-3 text-stone-600 uppercase text-[10px] font-semibold">{{ $row['format'] }}</td>
+                                    <td class="py-2 px-3 text-stone-500 whitespace-nowrap">{{ $row['posted_at'] }}</td>
+                                    <td class="py-2 px-3 text-right font-semibold tabular-nums {{ $row['views'] > 0 ? 'text-stone-900' : 'text-stone-400' }}">{{ Fmt::number($row['views']) }}</td>
+                                    <td class="py-2 px-3 text-right tabular-nums text-stone-700">{{ Fmt::number($row['reach']) }}</td>
+                                    <td class="py-2 px-3 text-right tabular-nums text-stone-700">{{ Fmt::number($row['likes']) }}</td>
+                                    <td class="py-2 px-3 text-right tabular-nums text-stone-700">{{ Fmt::number($row['comments']) }}</td>
+                                    <td class="py-2 px-3 text-right tabular-nums text-stone-700">{{ Fmt::number($row['shares']) }}</td>
+                                    <td class="py-2 px-3 text-right tabular-nums text-stone-700">{{ Fmt::number($row['saves']) }}</td>
+                                    <td class="py-2 px-3 text-right tabular-nums text-stone-700">{{ Fmt::percent($row['er']) }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            @endif
+        </div>
+    @endif
+
     @if($showModal)
         <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/45 backdrop-blur-xs">
             <div class="bg-white rounded-2xl border border-stone-border shadow-xl max-w-md w-full p-6">

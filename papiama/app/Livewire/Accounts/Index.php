@@ -36,6 +36,9 @@ class Index extends Component
 
     public string $toastType = 'success';
 
+    /** Detail data yang baru saja ditarik saat klik Sinkron Sekarang. */
+    public ?array $lastSyncDetail = null;
+
     public function openCreate(): void
     {
         $this->reset(['editingId', 'username', 'igUserId', 'accessToken']);
@@ -185,6 +188,10 @@ class Index extends Component
             $result = $graph->syncAccount($model, $service);
             $this->toastType = $result['ok'] ? 'success' : 'error';
             $this->toastMessage = $result['message'];
+            $this->lastSyncDetail = array_merge($result, [
+                'username' => $model->username,
+                'ig_user_id' => $model->ig_user_id,
+            ]);
 
             return;
         }

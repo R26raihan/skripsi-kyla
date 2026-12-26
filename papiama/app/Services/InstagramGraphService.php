@@ -163,7 +163,10 @@ class InstagramGraphService
         $insightsAvailable = 0;
 
         // Ambil insight postingan secara paralel (batch 10) agar cepat & anti-timeout di Vercel
-        $insightsByMediaId = $this->fetchMediaInsightsBatch($baseUrl, $items, $token);
+        $batchResult = $this->fetchMediaInsightsBatch($baseUrl, $items, $token);
+        $insightsByMediaId = $batchResult['insights'];
+        $insightSampleError = $batchResult['sample_error'];
+        $syncedItemsPreview = [];
 
         foreach ($items as $item) {
             $mediaId = (string) $item['id'];
@@ -246,16 +249,33 @@ class InstagramGraphService
 
             $postsSynced++;
             $metricsSynced++;
+
+            $syncedItemsPreview[] = [
+                'ig_media_id' => $mediaId,
+                'title' => trim(strtok($caption, "\n") ?: '') ?: 'Tanpa caption',
+                'format' => $format,
+                'posted_at' => $postedAt->format('d M Y'),
+                'views' => $views,
+                'reach' => $reach,
+                'likes' => $likes,
+                'comments' => $comments,
+                'shares' => $shares,
+                'saves' => $saves,
+                'er' => $er,
+            ];
         }
 
         // 3. Ambil insight akun harian (28 hari terakhir) + simpan snapshot followers hari ini
-        $accountMetricsSynced = $this->syncAccountInsights($account, $baseUrl, $target, $token, $followersCount, $today);
+        $accountInsights = $this->syncAccountInsights($account, $baseUrl, $target, $token, $followersCount, $today);
+        $accountMetricsSynced = $accountInsights['days_synced'];
 
         $account->update(['last_synced_at' => now('Asia/Jakarta')]);
 
-        $msg = "Sinkronisasi Graph API berhasil: {$postsSynced} postingan, {$insightsAvailable} insight postingan terbaca, {$accountMetricsSynced} hari metrik akun.";
+        $msg = "Sinkronisasi Graph API berhasil: {$postsSynced} postingan, {$insightsAvailable}/{$postsSynced} insight postingan terbaca, {$accountMetricsSynced} hari metrik akun.";
         if ($postsSynced > 0 && $insightsAvailable === 0) {
-            $msg .= ' (Catatan: views/reach bernilai 0 — pastikan token memiliki izin instagram_manage_insights.)';
+            $msg .= $insightSampleError
+                ? " Error insight Meta: {$insightSampleError}"
+                : ' (Catatan: views/reach bernilai 0 — pastikan token memiliki izin instagram_manage_insights.)';
         }
         $this->logSync($account, 'berhasil', $postsSynced, $metricsSynced, $msg, $startedAt);
 
@@ -263,6 +283,14 @@ class InstagramGraphService
             'ok' => true,
             'posts_synced' => $postsSynced,
             'metrics_synced' => $metricsSynced,
+            'insights_available' => $insightsAvailable,
+            'account_metrics_synced' => $accountMetricsSynced,
+            'followers_count' => $followersCount,
+            'account_totals' => $accountInsights['totals'],
+            'insight_error' => $insightSampleError,
+            'account_insight_error' => $accountInsights['error'],
+            'synced_at' => now('Asia/Jakarta')->format('d M Y, H:i:s').' WIB',
+            'items' => $syncedItemsPreview,
             'message' => $msg,
         ];
     }
@@ -271,11 +299,12 @@ class InstagramGraphService
      * Ambil insight postingan secara paralel per batch 10 agar cepat di serverless.
      *
      * @param  list<array<string, mixed>>  $items
-     * @return array<string, array<string, int>>
+     * @return array{insights: array<string, array<string, int>>, sample_error: string|null}
      */
     private function fetchMediaInsightsBatch(string $baseUrl, array $items, string $token): array
     {
         $results = [];
+        $sampleError = null;
 
         foreach (array_chunk($items, 10) as $chunk) {
             $responses = Http::pool(function ($pool) use ($chunk, $baseUrl, $token) {
@@ -306,14 +335,25 @@ class InstagramGraphService
                     }
                     $results[$mediaId] = $out;
                 } else {
+                    if ($sampleError === null) {
+                        if ($resp instanceof \Illuminate\Http\Client\Response) {
+                            $sampleError = $this->formatGraphError($resp->json(), $resp->status());
+                        } elseif ($resp instanceof \Throwable) {
+                            $sampleError = $resp->getMessage();
+                        }
+                    }
                     $results[$mediaId] = [];
                 }
             }
         }
 
-        return $results;
+        return [
+            'insights' => $results,
+            'sample_error' => $sampleError,
+        ];
     }
 
+    /** @return array{days_synced: int, totals: array<string, int>, error: string|null} */
     private function syncAccountInsights(
         InstagramAccount $account,
         string $baseUrl,
@@ -321,8 +361,10 @@ class InstagramGraphService
         string $token,
         int $followersCount,
         string $today,
-    ): int {
+    ): array {
         $byDate = [];
+        $totals = ['views' => 0, 'profile_views' => 0, 'website_clicks' => 0];
+        $error = null;
 
         try {
             $since = now('Asia/Jakarta')->subDays(28)->startOfDay()->timestamp;
@@ -350,6 +392,8 @@ class InstagramGraphService
                         $byDate[$date][$metricName] = (int) ($point['value'] ?? 0);
                     }
                 }
+            } else {
+                $error = $this->formatGraphError($seriesResp->json(), $seriesResp->status());
             }
 
             // 2. Total-value periode: views, profile_views, website_clicks (wajib metric_type=total_value di Graph API v22+)
@@ -370,11 +414,14 @@ class InstagramGraphService
                     $val = data_get($row, 'total_value.value');
                     if ($metricName !== '' && is_numeric($val)) {
                         $byDate[$today][$metricName] = (int) $val;
+                        $totals[$metricName] = (int) $val;
                     }
                 }
+            } elseif ($error === null) {
+                $error = $this->formatGraphError($totalsResp->json(), $totalsResp->status());
             }
-        } catch (\Throwable) {
-            // Tetap simpan snapshot followers hari ini meskipun insight harian tidak tersedia
+        } catch (\Throwable $e) {
+            $error = $e->getMessage();
         }
 
         if (! isset($byDate[$today])) {
@@ -401,7 +448,11 @@ class InstagramGraphService
             $count++;
         }
 
-        return $count;
+        return [
+            'days_synced' => $count,
+            'totals' => $totals,
+            'error' => $error,
+        ];
     }
 
     private function syncHashtags(Post $post, string $caption): void
