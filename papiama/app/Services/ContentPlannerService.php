@@ -66,7 +66,7 @@ class ContentPlannerService
                     ->orWhere('caption', 'like', $term)
                     ->orWhere('pic', 'like', $term));
             })
-            ->orderByRaw('scheduled_for IS NULL')
+            ->orderByRaw('CASE WHEN scheduled_for IS NULL THEN 1 ELSE 0 END')
             ->orderBy('scheduled_for')
             ->orderByDesc('id')
             ->get();

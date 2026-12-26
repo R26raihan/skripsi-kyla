@@ -1,6 +1,8 @@
 <?php
 
+use App\Models\ContentPlan;
 use App\Models\User;
+use Database\Seeders\ContentPlanSeeder;
 use Illuminate\Contracts\Console\Kernel as ConsoleKernel;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
@@ -59,12 +61,13 @@ if (! file_exists($markerFile)) {
     $kernel = $app->make(ConsoleKernel::class);
     $kernel->bootstrap();
 
-    if (! Schema::hasTable('users')) {
-        $kernel->call('migrate', ['--force' => true]);
-    }
+    // Always run pending migrations on cold start (idempotent: no-op when already up to date)
+    $kernel->call('migrate', ['--force' => true]);
 
     if (User::query()->count() === 0) {
         $kernel->call('db:seed', ['--force' => true]);
+    } elseif (Schema::hasTable('content_plans') && ContentPlan::query()->count() === 0) {
+        $kernel->call('db:seed', ['--class' => ContentPlanSeeder::class, '--force' => true]);
     }
 
     touch($markerFile);
