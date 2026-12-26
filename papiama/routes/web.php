@@ -6,6 +6,8 @@ use App\Livewire\Analysis;
 use App\Livewire\Auth\Login;
 use App\Livewire\Categories\Index as CategoriesIndex;
 use App\Livewire\Dashboard;
+use App\Livewire\Planner\Calendar as PlannerCalendar;
+use App\Livewire\Planner\Index as PlannerIndex;
 use App\Livewire\Posts\Index as PostsIndex;
 use App\Livewire\Posts\Show as PostsShow;
 use App\Livewire\Recommendations;
@@ -65,6 +67,8 @@ Route::middleware('demo.auth')->group(function () {
     Route::get('/postingan/{id}', PostsShow::class)->whereNumber('id')->name('posts.show');
     Route::get('/analisis', Analysis::class)->name('analysis');
     Route::get('/rekomendasi', Recommendations::class)->name('recommendations');
+    Route::get('/perencanaan', PlannerIndex::class)->name('planner.index');
+    Route::get('/kalender', PlannerCalendar::class)->name('planner.calendar');
 
     Route::middleware('demo.admin')->group(function () {
         Route::get('/akun', AccountsIndex::class)->name('accounts.index');

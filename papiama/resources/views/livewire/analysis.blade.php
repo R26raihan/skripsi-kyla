@@ -33,6 +33,92 @@
         </div>
     </div>
 
+    <!-- AI Insight Panel (Google AI Studio / Gemini) -->
+    <div class="bg-white rounded-2xl border border-stone-border p-4 sm:p-5 shadow-2xs space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-brand-50 text-brand-700 border border-brand-200/70">
+                        AI Assistant · Gemini
+                    </span>
+                    <span class="text-[11px] text-stone-400 font-mono">{{ $aiModel }}</span>
+                </div>
+                <h2 class="text-sm font-bold text-stone-900 mt-1">Analisis Otomatis — {{ $tabs[$tab] }} ({{ $period }} Hari)</h2>
+                <p class="text-xs text-stone-500">Minta AI merangkum pola performa dan saran aksi langsung dari data tab yang sedang dibuka.</p>
+            </div>
+
+            <form wire:submit="generateAiInsight" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 lg:min-w-[420px]">
+                <input
+                    type="text"
+                    wire:model="aiQuestion"
+                    placeholder="Pertanyaan opsional (mis. fokus ide konten akhir pekan)"
+                    class="flex-1 rounded-xl border border-stone-border bg-stone-50/70 px-3 py-2 text-xs text-stone-800 placeholder:text-stone-400 focus:bg-white focus:border-brand-400 focus:outline-none"
+                >
+                <button
+                    type="submit"
+                    wire:loading.attr="disabled"
+                    wire:target="generateAiInsight"
+                    @disabled(! $aiConfigured)
+                    class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 disabled:opacity-50 text-white text-xs font-semibold transition cursor-pointer shrink-0"
+                >
+                    <span wire:loading.remove wire:target="generateAiInsight">✦ Analisis dengan AI</span>
+                    <span wire:loading wire:target="generateAiInsight">Menganalisis...</span>
+                </button>
+            </form>
+        </div>
+
+        @if(! $aiConfigured)
+            <div class="rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-800">
+                <strong>GEMINI_API_KEY</strong> belum diatur pada file <code class="font-mono">.env</code>. Tambahkan API key Google AI Studio untuk mengaktifkan fitur ini.
+            </div>
+        @endif
+
+        @if($aiError)
+            <div class="rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs text-red-700">
+                {{ $aiError }}
+            </div>
+        @endif
+
+        @if($aiInsight)
+            <div class="rounded-xl bg-stone-50/80 border border-stone-200/80 p-4 space-y-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-500">
+                    <span>Dihasilkan pada <strong class="text-stone-700">{{ $aiInsight['generated_at'] }}</strong></span>
+                    <button type="button" wire:click="resetAiState" class="text-stone-400 hover:text-stone-700 font-medium cursor-pointer">
+                        Tutup
+                    </button>
+                </div>
+
+                <p class="text-xs sm:text-sm text-stone-800 leading-relaxed">{{ $aiInsight['ringkasan'] }}</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="bg-white rounded-xl border border-stone-border p-3.5">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-2">Temuan Utama</p>
+                        <ul class="space-y-1.5 text-xs text-stone-700 list-disc pl-4">
+                            @foreach($aiInsight['temuan_utama'] as $item)
+                                <li>{{ $item }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-stone-border p-3.5">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-brand-700 mb-2">Rekomendasi Aksi</p>
+                        <ul class="space-y-1.5 text-xs text-stone-700 list-disc pl-4">
+                            @foreach($aiInsight['rekomendasi_aksi'] as $item)
+                                <li>{{ $item }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                </div>
+
+                @if(! empty($aiInsight['peringatan']))
+                    <div class="rounded-lg bg-amber-50/90 border border-amber-200/80 px-3 py-2 text-[11px] text-amber-800">
+                        <strong>Catatan Data:</strong> {{ $aiInsight['peringatan'] }}
+                    </div>
+                @endif
+            </div>
+        @endif
+    </div>
+
     @if($tab !== 'timing' && $groupData)
         @php
             $rows = $groupData['rows'];

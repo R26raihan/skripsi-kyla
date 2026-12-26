@@ -8,6 +8,12 @@
 - Data dummy Instagram (@papiama: 46 postingan, 2.160 snapshot insight, 90 hari insight akun) + generator
 - Halaman Kategori (kata kunci klasifikasi + pratinjau klasifikasi ulang) dan ubah kategori manual di detail postingan
 - Tampilan grid ala Instagram di halaman Postingan
+- **Perencana & Kalender Konten** ([fitur 007](02-fitur/007-perencana-konten.md)): rencana konten yang akan dibuat
+  (brief, draf caption, hashtag, PIC) dengan tanggal & jam tayang, status Ide → Draf → Siap → Tayang → Batal,
+  penanda "Lewat Jadwal", serta kalender bulanan `/kalender` dengan panel detail per tanggal dan antrean tayang.
+  Tabel baru `content_plans` + `ContentPlanSeeder` (9 contoh rencana, tanggal relatif terhadap hari eksekusi).
+  **Catatan deploy:** auto-migrate di `api/index.php` tidak menjalankan migrasi ini pada database Neon yang sudah ada —
+  lihat [bagian 8](02-fitur/007-perencana-konten.md#8-deployment--migrasi-data-dummy).
 
 ### Diubah
 - Ruang lingkup difokuskan **hanya ke Instagram** ([ADR 005](04-keputusan/005-fokus-instagram.md)):

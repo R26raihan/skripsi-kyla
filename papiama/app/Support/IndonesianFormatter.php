@@ -22,6 +22,21 @@ class IndonesianFormatter
         12 => 'Des',
     ];
 
+    private const MONTHS_LONG = [
+        1 => 'Januari',
+        2 => 'Februari',
+        3 => 'Maret',
+        4 => 'April',
+        5 => 'Mei',
+        6 => 'Juni',
+        7 => 'Juli',
+        8 => 'Agustus',
+        9 => 'September',
+        10 => 'Oktober',
+        11 => 'November',
+        12 => 'Desember',
+    ];
+
     private const DAYS = [
         1 => 'Senin',
         2 => 'Selasa',
@@ -86,6 +101,17 @@ class IndonesianFormatter
         $carbon = $date instanceof DateTimeInterface ? Carbon::instance($date) : Carbon::parse($date);
 
         return self::dateShort($carbon).', '.$carbon->format('H.i');
+    }
+
+    public static function monthYear(string|DateTimeInterface|null $date): string
+    {
+        if (! $date) {
+            return '—';
+        }
+
+        $carbon = $date instanceof DateTimeInterface ? Carbon::instance($date) : Carbon::parse($date);
+
+        return (self::MONTHS_LONG[$carbon->month] ?? $carbon->format('F')).' '.$carbon->year;
     }
 
     public static function dayName(int $isoDay): string

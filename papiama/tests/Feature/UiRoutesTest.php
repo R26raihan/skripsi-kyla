@@ -13,6 +13,7 @@ use App\Livewire\Recommendations;
 use App\Livewire\Users\Index as UsersIndex;
 use App\Services\DummyAnalyticsService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -146,5 +147,37 @@ class UiRoutesTest extends TestCase
     public function test_login_component_allows_quick_login(): void
     {
         Livewire::test(Login::class)->call('quickLogin', 'analis')->assertRedirect('/dashboard');
+    }
+
+    public function test_analysis_ai_insight_generates_summary(): void
+    {
+        $this->withSession(['papiama_user' => $this->analis]);
+
+        config()->set('services.gemini.api_key', 'test-api-key');
+        config()->set('services.gemini.model', 'gemini-3.5-flash-lite');
+
+        Http::fake([
+            'generativelanguage.googleapis.com/*' => Http::response([
+                'modelVersion' => 'gemini-3.5-flash-lite',
+                'candidates' => [[
+                    'content' => [
+                        'parts' => [[
+                            'text' => json_encode([
+                                'ringkasan' => 'Reels unggul signifikan dalam 90 hari terakhir.',
+                                'temuan_utama' => ['Reels tertinggi', 'Carousel ER kuat', 'Foto terendah'],
+                                'rekomendasi_aksi' => ['Perbanyak Reels', 'Optimalkan Carousel', 'Evaluasi Foto'],
+                                'peringatan' => null,
+                            ]),
+                        ]],
+                    ],
+                ]],
+            ], 200),
+        ]);
+
+        Livewire::test(Analysis::class)
+            ->call('generateAiInsight')
+            ->assertSet('aiError', null)
+            ->assertSee('Reels unggul signifikan dalam 90 hari terakhir.')
+            ->assertSee('Perbanyak Reels');
     }
 }
