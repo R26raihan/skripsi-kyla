@@ -246,4 +246,29 @@ class UiRoutesTest extends TestCase
             'views' => 12500,
         ]);
     }
+
+    public function test_reset_analytics_data_clears_metrics_and_keeps_accounts_and_pages_working(): void
+    {
+        $this->withSession(['papiama_user' => $this->admin]);
+
+        Livewire::test(AccountsIndex::class)
+            ->call('resetAnalyticsData')
+            ->assertSet('toastType', 'success')
+            ->assertSee('berhasil dikosongkan');
+
+        $this->assertDatabaseCount('posts', 0);
+        $this->assertDatabaseCount('post_metrics', 0);
+        $this->assertDatabaseCount('account_metrics', 0);
+        $this->assertDatabaseCount('recommendations', 0);
+        $this->assertDatabaseCount('sync_logs', 0);
+        $this->assertGreaterThan(0, \App\Models\InstagramAccount::count());
+        $this->assertGreaterThan(0, \App\Models\User::count());
+        $this->assertGreaterThan(0, \App\Models\Category::count());
+
+        // Pastikan seluruh halaman tetap aman dibuka saat data analitik kosong
+        $this->get('/dashboard')->assertOk();
+        $this->get('/postingan')->assertOk();
+        $this->get('/analisis')->assertOk();
+        $this->get('/rekomendasi')->assertOk();
+    }
 }

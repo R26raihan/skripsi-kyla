@@ -15,7 +15,15 @@
             Hubungkan akun Instagram <strong class="text-stone-800">Business/Creator</strong> lewat Instagram Graph API.
             Postingan &amp; insight disinkronkan otomatis setiap hari pukul <strong class="text-stone-800">02.00 WIB</strong>.
         </p>
-        <div class="flex items-center gap-2.5 shrink-0">
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button
+                type="button"
+                wire:click="resetAnalyticsData"
+                wire:confirm="Kosongkan semua data postingan, metrik, hashtag, rekomendasi, dan log sinkronisasi? Akun Instagram, pengguna, dan kategori TIDAK akan dihapus."
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-red-200 bg-red-50/70 hover:bg-red-100 text-xs font-semibold text-red-700 transition cursor-pointer"
+            >
+                Kosongkan Data Analitik
+            </button>
             <a href="{{ route('accounts.logs') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-stone-border bg-white hover:bg-stone-50 text-xs font-semibold text-stone-800 transition">Log Sinkronisasi</a>
             <button type="button" wire:click="openCreate" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-semibold shadow-2xs transition cursor-pointer">+ Hubungkan Akun</button>
         </div>

@@ -2,9 +2,16 @@
 
 namespace App\Livewire\Accounts;
 
+use App\Models\AccountMetric;
+use App\Models\Hashtag;
 use App\Models\InstagramAccount;
+use App\Models\Post;
+use App\Models\PostMetric;
+use App\Models\Recommendation;
+use App\Models\SyncLog;
 use App\Services\DummyAnalyticsService;
 use App\Services\InstagramGraphService;
+use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -209,6 +216,27 @@ class Index extends Component
 
         $this->toastType = 'success';
         $this->toastMessage = "Sinkronisasi @{$account['username']} selesai dan tercatat di log.";
+    }
+
+    /**
+     * Mengosongkan seluruh data analitik (postingan, metrik, hashtag, rekomendasi, log)
+     * tanpa menghapus akun login, akun Instagram, kategori, maupun rencana konten.
+     */
+    public function resetAnalyticsData(): void
+    {
+        DB::transaction(function () {
+            PostMetric::query()->delete();
+            DB::table('hashtag_post')->delete();
+            Post::query()->delete();
+            Hashtag::query()->delete();
+            AccountMetric::query()->delete();
+            Recommendation::query()->delete();
+            SyncLog::query()->delete();
+            InstagramAccount::query()->update(['last_synced_at' => null]);
+        });
+
+        $this->toastType = 'success';
+        $this->toastMessage = 'Seluruh data analitik (postingan, metrik, hashtag, rekomendasi, log) berhasil dikosongkan. Akun Instagram & kategori tetap aman.';
     }
 
     public function render(DummyAnalyticsService $service)
