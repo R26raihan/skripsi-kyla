@@ -656,7 +656,7 @@
                         <li><a href="#bab-4-2">4.2 Matriks Relasi & Eloquent</a></li>
                         <li><a href="#bab-4-3">4.3 Snapshot Kumulatif vs Harian</a></li>
                         <li><a href="#bab-4-4">4.4 Kamus Data (12 Tabel + Sistem)</a></li>
-                        <li><a href="#bab-4-5">4.5 Profil Dataset Dummy (@papiama)</a></li>
+                        <li><a href="#bab-4-5">4.5 Sinkronisasi Data Aktual Meta API</a></li>
                     </ul>
                 </li>
                 <li class="toc-bab"><a href="#bab-5">BAB 5 · Pengujian, Keamanan & Infra</a>
@@ -706,20 +706,20 @@
                             <div class="meta-val">Blade · Tailwind CSS v4 · Vite 8</div>
                         </div>
                         <div class="meta-card">
-                            <div class="meta-label">Database & Manajemen</div>
-                            <div class="meta-val">MySQL (12 Tabel Domain) · phpMyAdmin</div>
+                            <div class="meta-label">Database &amp; Cloud</div>
+                            <div class="meta-val">PostgreSQL Neon / MySQL (13 Tabel)</div>
                         </div>
                         <div class="meta-card">
-                            <div class="meta-label">Dataset Dummy Aktif</div>
-                            <div class="meta-val">@papiama · 46 Post · 2.160 Metrik</div>
+                            <div class="meta-label">Integrasi API Aktif</div>
+                            <div class="meta-val">Meta Graph API v22.0 · Gemini AI</div>
                         </div>
                         <div class="meta-card">
                             <div class="meta-label">Pengujian Otomatis</div>
-                            <div class="meta-val">11 Feature Tests · 124 Assertions (Pass)</div>
+                            <div class="meta-val">Feature Tests (UiRoutes + Planner)</div>
                         </div>
                         <div class="meta-card">
                             <div class="meta-label">Tanggal Dokumentasi</div>
-                            <div class="meta-val">6 Desember 2026 · Versi 1.0</div>
+                            <div class="meta-val">27 Desember 2026 · Versi 2.0</div>
                         </div>
                     </div>
                 </section>
@@ -758,8 +758,8 @@
                                 <li><a href="#bab-4-1">4.1 Diagram Entity Relationship (ERD)</a></li>
                                 <li><a href="#bab-4-2">4.2 Matriks Relasi & Pemetaan Model Eloquent</a></li>
                                 <li><a href="#bab-4-3">4.3 Konsep Snapshot Kumulatif vs Harian</a></li>
-                                <li><a href="#bab-4-4">4.4 Kamus Data Lengkap (12 Tabel + Sistem)</a></li>
-                                <li><a href="#bab-4-5">4.5 Profil Dataset Dummy (@papiama)</a></li>
+                                <li><a href="#bab-4-4">4.4 Kamus Data Lengkap (13 Tabel + Sistem)</a></li>
+                                <li><a href="#bab-4-5">4.5 Sinkronisasi Data Aktual Meta API</a></li>
                             </ul>
                         </li>
                         <li><a href="#bab-5"><strong>BAB 5 — Pengujian, Keamanan, Infra & ADR</strong></a>
@@ -802,7 +802,7 @@
                     <div class="card">
                         <h4>Tujuan Pembangunan Sistem</h4>
                         <ol>
-                            <li>Mengumpulkan data postingan, insight postingan, dan insight akun Instagram melalui Meta Instagram Graph API (dengan data dummy MySQL selagi kredensial resmi belum aktif).</li>
+                            <li>Mengumpulkan data postingan, insight postingan, dan insight akun Instagram secara langsung melalui Meta Instagram Graph API v22.0.</li>
                             <li>Menganalisis performa konten secara adil berbasis jendela <strong>7 hari pertama</strong> (<code>views_7d</code>) dan <em>Engagement Rate</em> berbasis <code>reach</code>.</li>
                             <li>Menyediakan rekomendasi ide konten berikutnya lengkap dengan skor (0–100), alasan berbasis data, saran hashtag, jadwal tayang, dan postingan referensi.</li>
                             <li>Menyajikan seluruh metrik dalam dashboard responsif berbahasa Indonesia yang mudah digunakan tim marketing.</li>
@@ -875,8 +875,8 @@
                         <!-- Proxy / Tunnel -->
                         <rect x="14" y="195" width="146" height="72" rx="10" fill="#fff" stroke="#669bbc" stroke-width="2"/>
                         <text x="87" y="220" text-anchor="middle" font-size="12" font-weight="700" fill="#29335c">HTTPS Reverse Proxy</text>
-                        <text x="87" y="238" text-anchor="middle" font-size="10.5" fill="#57534e">Cloudflare Tunnel /</text>
-                        <text x="87" y="253" text-anchor="middle" font-size="10.5" fill="#57534e">Railway · Render · Fly</text>
+                        <text x="87" y="238" text-anchor="middle" font-size="10.5" fill="#57534e">Vercel Edge (PHP 8.4) /</text>
+                        <text x="87" y="253" text-anchor="middle" font-size="10.5" fill="#57534e">Cloudflare · Docker</text>
 
                         <!-- Middleware & Routes -->
                         <rect x="236" y="58" width="205" height="72" rx="9" fill="#fff" stroke="#29335c" stroke-width="1.6"/>
@@ -887,7 +887,7 @@
                         <!-- Frontend Livewire + Blade -->
                         <rect x="236" y="152" width="205" height="78" rx="9" fill="#fef4f1" stroke="#e4572e" stroke-width="1.8"/>
                         <text x="338" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="#ae3112">Frontend Layer (FE)</text>
-                        <text x="338" y="193" text-anchor="middle" font-size="10.5" fill="#57534e">Livewire 4 Components (10 Modul)</text>
+                        <text x="338" y="193" text-anchor="middle" font-size="10.5" fill="#57534e">Livewire 4 Components (12 Modul)</text>
                         <text x="338" y="209" text-anchor="middle" font-size="10.5" fill="#57534e">Blade · Tailwind v4 · SVG Charts</text>
                         <text x="338" y="222" text-anchor="middle" font-size="10" fill="#57534e">Vite 8 Asset Bundler</text>
 
@@ -897,36 +897,42 @@
                         <text x="338" y="288" text-anchor="middle" font-size="10.5" fill="#57534e">IndonesianFormatter (rb/jt/Tgl ID)</text>
 
                         <!-- Service Layer -->
-                        <rect x="474" y="58" width="208" height="104" rx="9" fill="#fff" stroke="#29335c" stroke-width="1.8"/>
-                        <text x="578" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#29335c">Business &amp; Analytics Service</text>
-                        <text x="578" y="99" text-anchor="middle" font-size="10.5" fill="#57534e">DummyAnalyticsService</text>
-                        <text x="578" y="115" text-anchor="middle" font-size="10.5" fill="#57534e">• Agregasi KPI &amp; Delta Kumulatif</text>
-                        <text x="578" y="130" text-anchor="middle" font-size="10.5" fill="#57534e">• Skor Popularitas &amp; Heatmap</text>
-                        <text x="578" y="145" text-anchor="middle" font-size="10.5" fill="#57534e">• Klasifikasi &amp; Rekomendasi</text>
+                        <rect x="474" y="58" width="208" height="108" rx="9" fill="#fff" stroke="#29335c" stroke-width="1.8"/>
+                        <text x="578" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#29335c">Service Layer (5 Service)</text>
+                        <text x="578" y="96" text-anchor="middle" font-size="10" fill="#57534e">• DummyAnalyticsService (KPI/Heatmap)</text>
+                        <text x="578" y="111" text-anchor="middle" font-size="10" fill="#57534e">• InstagramGraphService (Sync API v22)</text>
+                        <text x="578" y="126" text-anchor="middle" font-size="10" fill="#57534e">• RecommendationEngineService</text>
+                        <text x="578" y="141" text-anchor="middle" font-size="10" fill="#57534e">• ContentPlannerService (Jadwal)</text>
+                        <text x="578" y="156" text-anchor="middle" font-size="10" fill="#57534e">• GeminiAnalysisService (Insight AI)</text>
 
                         <!-- Eloquent ORM -->
                         <rect x="474" y="186" width="208" height="118" rx="9" fill="#f2f4f9" stroke="#29335c" stroke-width="1.6"/>
-                        <text x="578" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="#29335c">Eloquent ORM (9 Models)</text>
+                        <text x="578" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="#29335c">Eloquent ORM (10 Models)</text>
                         <text x="578" y="226" text-anchor="middle" font-size="10" fill="#57534e">User · InstagramAccount · AccountMetric</text>
                         <text x="578" y="241" text-anchor="middle" font-size="10" fill="#57534e">Category · Hashtag · Post · PostMetric</text>
-                        <text x="578" y="256" text-anchor="middle" font-size="10" fill="#57534e">SyncLog · Recommendation</text>
-                        <text x="578" y="274" text-anchor="middle" font-size="10" font-weight="700" fill="#ae3112">Seeder: DummyDataSeeder (JSON→DB)</text>
+                        <text x="578" y="256" text-anchor="middle" font-size="10" fill="#57534e">SyncLog · Recommendation · ContentPlan</text>
+                        <text x="578" y="274" text-anchor="middle" font-size="10" font-weight="700" fill="#ae3112">Live Sync: Meta Graph API v22.0 → DB</text>
                         <text x="578" y="290" text-anchor="middle" font-size="10" fill="#57534e">Encrypted Cast · Hashed Password</text>
 
-                        <!-- MySQL Database -->
-                        <rect x="742" y="186" width="164" height="118" rx="10" fill="#29335c"/>
-                        <text x="824" y="214" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Database MySQL</text>
-                        <text x="824" y="233" text-anchor="middle" font-size="11" fill="#fde6df">DB: papiama (3306)</text>
-                        <text x="824" y="251" text-anchor="middle" font-size="10.5" fill="#dbeafe">12 Tabel Domain</text>
-                        <text x="824" y="266" text-anchor="middle" font-size="10.5" fill="#dbeafe">+ 3 Tabel Sistem Laravel</text>
-                        <text x="824" y="286" text-anchor="middle" font-size="10" fill="#f3a712">Admin UI: phpMyAdmin :8080</text>
+                        <!-- Database -->
+                        <rect x="742" y="198" width="164" height="106" rx="10" fill="#29335c"/>
+                        <text x="824" y="224" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">PostgreSQL / MySQL</text>
+                        <text x="824" y="242" text-anchor="middle" font-size="10.5" fill="#fde6df">Neon Cloud / MySQL Lokal</text>
+                        <text x="824" y="259" text-anchor="middle" font-size="10" fill="#dbeafe">13 Tabel Domain</text>
+                        <text x="824" y="274" text-anchor="middle" font-size="10" fill="#dbeafe">+ 3 Tabel Sistem Laravel</text>
+                        <text x="824" y="292" text-anchor="middle" font-size="9.5" fill="#f3a712">Neon Console / phpMyAdmin</text>
 
                         <!-- Meta Instagram Graph API -->
-                        <rect x="742" y="48" width="164" height="96" rx="10" fill="#fff" stroke="#f3a712" stroke-width="2" stroke-dasharray="5 3"/>
-                        <text x="824" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Meta Graph API</text>
-                        <text x="824" y="93" text-anchor="middle" font-size="10.5" fill="#57534e">Instagram Business API</text>
-                        <text x="824" y="109" text-anchor="middle" font-size="10" fill="#57534e">Profil · Media · Insights</text>
-                        <text x="824" y="128" text-anchor="middle" font-size="10" font-weight="700" fill="#ae3112">(Tahap Berikutnya / Mock)</text>
+                        <rect x="742" y="34" width="164" height="72" rx="10" fill="#fff" stroke="#f3a712" stroke-width="2"/>
+                        <text x="824" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Meta Graph API v22</text>
+                        <text x="824" y="73" text-anchor="middle" font-size="10" fill="#57534e">Profil · Media · Insights</text>
+                        <text x="824" y="90" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">Terintegrasi Aktif</text>
+
+                        <!-- Google Gemini AI API -->
+                        <rect x="742" y="116" width="164" height="68" rx="10" fill="#fef4f1" stroke="#e4572e" stroke-width="1.8"/>
+                        <text x="824" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ae3112">Google Gemini AI</text>
+                        <text x="824" y="155" text-anchor="middle" font-size="10" fill="#57534e">Structured JSON Insight</text>
+                        <text x="824" y="171" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ae3112">Analisis &amp; Rekomendasi AI</text>
 
                         <!-- Connectors -->
                         <line x1="87" y1="151" x2="87" y2="193" stroke="#29335c" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
@@ -934,9 +940,10 @@
                         <line x1="338" y1="130" x2="338" y2="150" stroke="#29335c" stroke-width="1.8" marker-end="url(#arrow)"/>
                         <line x1="338" y1="230" x2="338" y2="246" stroke="#29335c" stroke-width="1.4" marker-end="url(#arrow)"/>
                         <path d="M 441 190 L 458 190 L 458 110 L 472 110" fill="none" stroke="#29335c" stroke-width="1.8" marker-end="url(#arrow)"/>
-                        <line x1="578" y1="162" x2="578" y2="184" stroke="#29335c" stroke-width="1.8" marker-end="url(#arrow)"/>
-                        <line x1="682" y1="245" x2="740" y2="245" stroke="#29335c" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
-                        <line x1="682" y1="96" x2="740" y2="96" stroke="#f3a712" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+                        <line x1="578" y1="166" x2="578" y2="184" stroke="#29335c" stroke-width="1.8" marker-end="url(#arrow)"/>
+                        <line x1="682" y1="250" x2="740" y2="250" stroke="#29335c" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+                        <line x1="682" y1="74" x2="740" y2="74" stroke="#f3a712" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+                        <line x1="682" y1="148" x2="740" y2="148" stroke="#e4572e" stroke-width="1.8" marker-end="url(#arrowBrand)" marker-start="url(#arrowBrand)"/>
                     </svg>
                     <div class="diagram-caption">Gambar 1.1 — Arsitektur Sistem Papiama Instagram Analytics (Monolit Reaktif Laravel + Livewire + MySQL).</div>
                 </div>
@@ -1041,19 +1048,31 @@
                                 <td><strong>Analisis</strong><br><code>GET /analisis</code></td>
                                 <td><code>Analysis</code><br><code>livewire/analysis.blade.php</code></td>
                                 <td><span class="badge badge-all">Semua</span></td>
-                                <td><code>$tab</code> (<code>format</code>, <code>category</code>, <code>hashtag</code>, <code>caption</code>, <code>timing</code>), <code>$period</code> (30/90 hari), <code>$heatmapFormat</code>. Menampilkan grafik perbandingan <code>views_7d</code>, tabel <em>Performance Index</em>, dan Heatmap Hari × Jam.</td>
+                                <td><code>$tab</code> (<code>format</code>, <code>category</code>, <code>hashtag</code>, <code>caption</code>, <code>timing</code>), <code>$period</code> (30/90 hari), <code>$heatmapFormat</code>, <code>$aiQuestion</code>. Menampilkan grafik <code>views_7d</code>, tabel <em>Performance Index</em>, Heatmap Hari × Jam, serta <strong>Analisis Insight AI (Google Gemini)</strong>.</td>
                             </tr>
                             <tr>
                                 <td><strong>Rekomendasi</strong><br><code>GET /rekomendasi</code></td>
                                 <td><code>Recommendations</code><br><code>livewire/recommendations.blade.php</code></td>
                                 <td><span class="badge badge-all">Semua</span></td>
-                                <td><code>$statusFilter</code>. Aksi: <code>updateStatus($id, $status)</code> menyimpan status baru, <code>reviewed_by</code>, dan <code>reviewed_at</code> ke MySQL; <code>generateDemo()</code> menampilkan evaluasi aturan anti-duplikat 14 hari.</td>
+                                <td><code>$statusFilter</code>. Aksi: <code>updateStatus($id, $status)</code> menyimpan status baru, <code>reviewed_by</code>, dan <code>reviewed_at</code>; <strong><code>generateDemo()</code></strong> memanggil <code>RecommendationEngineService</code> untuk menghasilkan rekomendasi konten instan dari seluruh data postingan aktual.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Perencana Konten</strong><br><code>GET /perencanaan</code></td>
+                                <td><code>Planner\Index</code><br><code>livewire/planner/index.blade.php</code></td>
+                                <td><span class="badge badge-all">Semua</span></td>
+                                <td>CRUD rencana konten (<code>title</code>, <code>format</code>, <code>category_id</code>, <code>status</code>, <code>brief</code>, <code>caption</code>, <code>hashtags</code>, <code>pic</code>, <code>scheduled_for</code>), filter status/format/kategori, ubah status langsung (<code>Ide → Draf → Siap → Tayang / Batal</code>), dan penanda <em>Lewat Jadwal</em>.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Kalender Konten</strong><br><code>GET /kalender</code></td>
+                                <td><code>Planner\Calendar</code><br><code>livewire/planner/calendar.blade.php</code></td>
+                                <td><span class="badge badge-all">Semua</span></td>
+                                <td>Grid kalender bulanan (Senin–Minggu) berwarna berdasarkan status, navigasi bulan &amp; tombol <em>Hari ini</em>, tombol <code>+</code> per tanggal, panel detail untuk ubah status atau geser jadwal tayang.</td>
                             </tr>
                             <tr>
                                 <td><strong>Akun Instagram</strong><br><code>GET /akun</code></td>
                                 <td><code>Accounts\Index</code><br><code>livewire/accounts/index.blade.php</code></td>
                                 <td><span class="badge badge-admin">Admin</span></td>
-                                <td>Modal tambah/edit akun (<code>$username</code>, <code>$igUserId</code>, <code>$accessToken</code>, <code>$isActive</code>). Aksi: <code>save()</code>, <code>toggleActive()</code>, <code>testConnection()</code>, <code>syncNow()</code> (mencatat log baru ke <code>sync_logs</code>).</td>
+                                <td>Modal tambah/edit akun (<code>$username</code>, <code>$igUserId</code>, <code>$accessToken</code>, <code>$isActive</code>). Aksi: <code>save()</code>, <code>toggleActive()</code>, <code>testConnection()</code>, <code>syncNow()</code> (sinkronisasi langsung via <code>InstagramGraphService</code> API v22.0 + laporan detail hasil sync), dan <strong><code>resetAnalyticsData()</code></strong> untuk membersihkan data analitik.</td>
                             </tr>
                             <tr>
                                 <td><strong>Log Sinkronisasi</strong><br><code>GET /akun/log</code></td>
@@ -1153,10 +1172,10 @@
                     <div class="diagram-caption">Gambar 3.1 — Siklus Pemrosesan Permintaan dari Browser hingga Basis Data MySQL.</div>
                 </div>
 
-                <h3 id="bab-3-3">3.3 Lapisan Service (<code>App\Services\DummyAnalyticsService</code>)</h3>
+                <h3 id="bab-3-3">3.3 Lapisan Service (<code>App\Services\*</code> — 5 Service Utama)</h3>
                 <p>
                     Seluruh logika bisnis, pembacaan/penyimpanan database, agregasi metrik, dan perhitungan skor dipusatkan pada
-                    <code>DummyAnalyticsService</code> (yang telah terhubung penuh ke Eloquent/MySQL tanpa file JSON runtime):
+                    lapisan service (terhubung langsung ke database PostgreSQL/MySQL berisi data aktual hasil sinkronisasi Meta Graph API):
                 </p>
                 <div class="table-wrap">
                     <table>
@@ -1179,6 +1198,37 @@
                             <tr><td><code>getGroupAnalysis($dim, $days)</code></td><td><code>posts</code>, <code>categories</code>, <code>hashtags</code>, <code>post_metrics</code></td><td>Analisis komparatif berdasarkan dimensi <code>format</code>, <code>category</code>, <code>hashtag</code> (mengecualikan hashtag merek), atau <code>caption</code>.</td></tr>
                             <tr><td><code>getPostingHeatmap($days, $fmt)</code></td><td><code>posts</code>, <code>post_metrics</code></td><td>Menghitung rata-rata <code>views_7d</code> pada matriks 7 hari × 6 blok jam (06, 09, 12, 15, 18, 21) serta menentukan slot terbaik (<code>count &gt;= 2</code>).</td></tr>
                             <tr><td><code>getRecommendations()</code> / <code>updateRecommendationStatus()</code></td><td><code>recommendations</code>, <code>users</code>, <code>posts</code>, <code>hashtags</code></td><td>Membaca rekomendasi beserta relasi kategori, hashtag, postingan referensi, serta memperbarui status tinjauan ke database.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Service Tambahan (Fitur Integrasi API, AI, Rekomendasi Instan &amp; Perencana Konten)</h4>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Kelas Service</th><th>Tabel / API Terlibat</th><th>Fungsi Bisnis Utama</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>InstagramGraphService</code></td>
+                                <td>Meta Graph API <code>v22.0</code>, <code>instagram_accounts</code>, <code>posts</code>, <code>post_metrics</code>, <code>account_metrics</code>, <code>hashtags</code>, <code>sync_logs</code></td>
+                                <td>Mendukung token <code>IGAA</code> &amp; <code>EAA</code>; uji koneksi (<code>testConnection()</code>), sinkronisasi profil, daftar media, insight akun terpisah (<em>time-series</em> &amp; <em>total-value</em> API v22+), insight per media, klasifikasi kategori otomatis, serta laporan hasil sinkronisasi detail.</td>
+                            </tr>
+                            <tr>
+                                <td><code>RecommendationEngineService</code></td>
+                                <td><code>posts</code>, <code>post_metrics</code>, <code>categories</code>, <code>hashtags</code>, <code>recommendations</code></td>
+                                <td>Menghasilkan rekomendasi konten secara instan (<code>generateFromExistingData()</code>) dari seluruh postingan aktual yang tersedia tanpa harus menunggu 90 hari data, lengkap dengan skor 50–99,9, slot waktu terbaik, hashtag, dan 3 postingan referensi.</td>
+                            </tr>
+                            <tr>
+                                <td><code>ContentPlannerService</code></td>
+                                <td><code>content_plans</code>, <code>categories</code>, <code>instagram_accounts</code></td>
+                                <td>CRUD rencana konten (<code>plans()</code>, <code>save()</code>, <code>updateStatus()</code>, <code>delete()</code>), normalisasi hashtag otomatis, penyusunan grid kalender bulanan (<code>calendarGrid()</code>), geser jadwal (<code>reschedule()</code>), dan deteksi konten <em>overdue</em>.</td>
+                            </tr>
+                            <tr>
+                                <td><code>GeminiAnalysisService</code></td>
+                                <td>Google Gemini API (<code>generativelanguage.googleapis.com</code>), <code>DummyAnalyticsService</code></td>
+                                <td>Mengemas konteks statistik tab analisis aktif dan memanggil Gemini API dengan <em>structured JSON schema</em> untuk menghasilkan <code>ringkasan</code>, <code>temuan_utama</code>, <code>rekomendasi_aksi</code>, dan <code>peringatan</code> dalam bahasa Indonesia.</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -1245,11 +1295,12 @@ Performa Adil   = snapshot pada day_index = 6 (hari ke-7 sejak posting) → view
                     </div>
                 </div>
 
-                <h3 id="bab-3-5">3.5 Kontrak Integrasi Meta Instagram Graph API</h3>
+                <h3 id="bab-3-5">3.5 Kontrak Integrasi Meta Instagram Graph API v22.0</h3>
                 <p>
-                    Sistem telah dirancang agar transisi dari dataset dummy MySQL ke API resmi Meta tidak memerlukan perubahan struktur
-                    tabel maupun antarmuka pengguna — cukup mengganti sumber sinkronisasi ke endpoint resmi
-                    <code>https://graph.instagram.com</code> / <code>https://graph.facebook.com</code>:
+                    Sistem terintegrasi secara langsung dengan endpoint resmi Meta Instagram Graph API v22.0
+                    (<code>https://graph.instagram.com/v22.0</code> untuk token <code>IGAA...</code> dan
+                    <code>https://graph.facebook.com/v22.0</code> untuk token <code>EAA...</code>) melalui
+                    <code>App\Services\InstagramGraphService</code>:
                 </p>
                 <div class="table-wrap">
                     <table>
@@ -1488,6 +1539,8 @@ Performa Adil   = snapshot pada day_index = 6 (hari ke-7 sejak posting) → view
                             <tr><td><code>Recommendation</code></td><td>M : N</td><td><code>Post</code></td><td>Pivot <code>post_recommendation</code></td><td><code>CASCADE</code></td><td><code>posts()</code> / <code>recommendations()</code></td></tr>
                             <tr><td><code>Recommendation</code></td><td>M : N</td><td><code>Hashtag</code></td><td>Pivot <code>hashtag_recommendation</code></td><td><code>CASCADE</code></td><td><code>hashtags()</code> / <code>recommendations()</code></td></tr>
                             <tr><td><code>User</code></td><td>1 : N</td><td><code>Recommendation</code></td><td><code>recommendations.reviewed_by</code> (nullable)</td><td><code>SET NULL</code></td><td><code>reviewedRecommendations()</code> / <code>reviewer()</code></td></tr>
+                            <tr><td><code>InstagramAccount</code></td><td>1 : N</td><td><code>ContentPlan</code></td><td><code>content_plans.instagram_account_id</code> (nullable)</td><td><code>CASCADE</code></td><td><code>instagramAccount()</code></td></tr>
+                            <tr><td><code>Category</code></td><td>1 : N</td><td><code>ContentPlan</code></td><td><code>content_plans.category_id</code> (nullable)</td><td><code>SET NULL</code></td><td><code>category()</code></td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -1631,6 +1684,11 @@ Performa Adil   = snapshot pada day_index = 6 (hari ke-7 sejak posting) → view
                                 <td><code>id</code> (PK), <code>instagram_account_id</code> (FK), <code>category_id</code> (FK, null), <code>format</code> (ENUM), <code>title</code>, <code>reason</code> (TEXT), <code>score</code> (<code>DECIMAL(5,2)</code>), <code>suggested_day</code> (1–7), <code>suggested_hour</code> (0–23), <code>status</code> (<code>baru|diterima|ditolak|dibuat</code>), <code>reviewed_by</code> (FK → <code>users.id</code>), <code>reviewed_at</code>, <code>period_start</code>, <code>period_end</code></td>
                                 <td>Menyimpan ide konten hasil mesin rekomendasi berbasis aturan beserta jejak persetujuan tim marketing.</td>
                             </tr>
+                            <tr>
+                                <td><code>content_plans</code></td>
+                                <td><code>id</code> (PK), <code>instagram_account_id</code> (FK, null), <code>category_id</code> (FK, null), <code>title</code> (VARCHAR 255), <code>format</code> (<code>foto|carousel|reels</code>), <code>status</code> (<code>ide|draf|siap|tayang|batal</code>), <code>brief</code> (TEXT), <code>caption</code> (TEXT), <code>hashtags</code> (JSON), <code>pic</code> (VARCHAR 100), <code>notes</code> (TEXT), <code>scheduled_for</code> (TIMESTAMP, indexed)</td>
+                                <td>Menyimpan jadwal produksi &amp; publikasi konten pada modul Perencana Konten (<code>/perencanaan</code>) dan Kalender Konten (<code>/kalender</code>).</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -1643,44 +1701,17 @@ Performa Adil   = snapshot pada day_index = 6 (hari ke-7 sejak posting) → view
                     <li><strong>Tabel Sistem Laravel</strong>: <code>sessions</code> (penyimpanan sesi login), <code>cache</code> &amp; <code>cache_locks</code> (cache agregasi), <code>jobs</code>, <code>job_batches</code>, <code>failed_jobs</code> (antrean sinkronisasi), dan <code>migrations</code>.</li>
                 </ul>
 
-                <h3 id="bab-4-5">4.5 Profil Dataset Dummy (<code>@papiama</code> — 7 Sep s/d 5 Des 2026)</h3>
+                <h3 id="bab-4-5">4.5 Sinkronisasi Data Aktual Meta Graph API &amp; Pengelolaan Data</h3>
                 <p>
-                    Selagi kredensial resmi Meta Instagram Graph API belum aktif, seluruh tabel diisi secara deterministik oleh
-                    <code>Database\Seeders\DummyDataSeeder</code> dari direktori <code>docs/05-data-dummy/</code> dengan pola statistik
-                    realistis yang sengaja dibentuk untuk memvalidasi algoritma analitik:
+                    Seluruh data pada aplikasi bersumber dari akun Instagram asli yang dihubungkan oleh Admin pada halaman
+                    <strong>Akun Instagram (<code>/akun</code>)</strong> melalui <code>InstagramGraphService</code> (Meta Graph API v22.0):
                 </p>
-                <div class="grid-2">
-                    <div class="table-wrap" style="margin:0;">
-                        <table>
-                            <thead><tr><th>Tabel MySQL</th><th>Jumlah Baris</th></tr></thead>
-                            <tbody>
-                                <tr><td><code>users</code></td><td>2 (Admin &amp; Analis)</td></tr>
-                                <tr><td><code>instagram_accounts</code></td><td>1 (<code>@papiama</code>)</td></tr>
-                                <tr><td><code>account_metrics</code></td><td>90 hari (11.803 → 12.600 followers)</td></tr>
-                                <tr><td><code>categories</code> / <code>hashtags</code></td><td>6 kategori / 28 hashtag</td></tr>
-                                <tr><td><code>posts</code> / <code>hashtag_post</code></td><td>46 postingan / 215 relasi</td></tr>
-                                <tr><td><code>post_metrics</code></td><td><strong>2.160</strong> snapshot kumulatif</td></tr>
-                                <tr><td><code>sync_logs</code></td><td>2 (1 gagal rate limit, 1 berhasil)</td></tr>
-                                <tr><td><code>recommendations</code> + pivot</td><td>3 ide (9 ref post, 8 ref hashtag)</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="table-wrap" style="margin:0;">
-                        <table>
-                            <thead><tr><th>Format / Kategori</th><th>Post</th><th>Avg Views</th><th>Avg ER</th></tr></thead>
-                            <tbody>
-                                <tr><td><strong>Reels</strong></td><td>16</td><td>39.976</td><td>5,55%</td></tr>
-                                <tr><td><strong>Carousel</strong></td><td>17</td><td>20.543</td><td><strong>6,54%</strong></td></tr>
-                                <tr><td><strong>Foto</strong></td><td>13</td><td>15.814</td><td>5,59%</td></tr>
-                                <tr><td>Menu Baru</td><td>13</td><td><strong>37.530</strong></td><td>6,18%</td></tr>
-                                <tr><td>Promo &amp; Diskon</td><td>10</td><td>25.851</td><td><strong>6,35%</strong></td></tr>
-                                <tr><td>Resep &amp; Tips (Save tertinggi)</td><td>7</td><td>24.748</td><td>5,67%</td></tr>
-                                <tr><td>Behind The Scene</td><td>7</td><td>18.028</td><td>5,26%</td></tr>
-                                <tr><td>Testimoni / Event</td><td>4 / 5</td><td>17.070 / 16.065</td><td>5,67% / 5,93%</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+                <ul>
+                    <li><strong>Profil &amp; Token Terenkripsi</strong>: Access token (<code>IGAA...</code> / <code>EAA...</code>) disimpan terenkripsi AES-256 pada <code>instagram_accounts</code> dan diverifikasi via tombol <em>Tes Koneksi</em>.</li>
+                    <li><strong>Sinkronisasi Insight Akun (API v22+)</strong>: Permintaan insight akun dipisahkan menjadi metrik <em>time-series</em> harian (<code>reach</code>, <code>follower_count</code>) dan metrik <em>total-value</em> (<code>views</code>, <code>profile_views</code>, <code>website_clicks</code>) lalu disimpan ke <code>account_metrics</code>.</li>
+                    <li><strong>Sinkronisasi Media &amp; Klasifikasi Otomatis</strong>: Daftar postingan (Reels, Carousel, Foto) beserta insight kumulatifnya disimpan ke <code>posts</code> &amp; <code>post_metrics</code>, hashtag diekstrak ke <code>hashtags</code>, dan kategori ditetapkan otomatis (melewati postingan dengan <code>category_locked = true</code>).</li>
+                    <li><strong>Audit &amp; Reset Data Analitik</strong>: Setiap eksekusi dicatat ke <code>sync_logs</code> disertai laporan detail pada UI; Admin juga dapat mengosongkan data analitik lama via fitur <em>Reset Data Analitik</em> tanpa menghapus akun login, kategori, maupun rencana konten.</li>
+                </ul>
 
                 <!-- ================================================================ -->
                 <!-- BAB 5: PENGUJIAN, KEAMANAN, INFRASTRUKTUR & ADR                  -->
@@ -1690,9 +1721,8 @@ Performa Adil   = snapshot pada day_index = 6 (hari ke-7 sejak posting) → view
                 <h3 id="bab-5-1">5.1 Hasil &amp; Matriks Pengujian Otomatis (PHPUnit)</h3>
                 <p>
                     Pengujian otomatis dijalankan melalui <code>php artisan test</code> (<code>tests/Feature/UiRoutesTest.php</code>
-                    menggunakan <code>RefreshDatabase</code> + <code>DummyDataSeeder</code>) dengan hasil
-                    <strong>11 dari 11 pengujian LULUS (124 assertions)</strong>. Matriks berikut dapat digunakan langsung sebagai
-                    bahan tabel pengujian Black-Box / Feature Test pada BAB IV Skripsi:
+                    dan <code>tests/Feature/ContentPlannerTest.php</code> menggunakan <code>RefreshDatabase</code> dengan fixture uji terisolasi).
+                    Matriks berikut dapat digunakan langsung sebagai bahan tabel pengujian Black-Box / Feature Test pada BAB IV Skripsi:
                 </p>
                 <div class="table-wrap">
                     <table>
@@ -1732,12 +1762,11 @@ Performa Adil   = snapshot pada day_index = 6 (hari ke-7 sejak posting) → view
                         </ul>
                     </div>
                     <div class="card">
-                        <h4>Kesiapan Produksi 24/7 (Docker Cloud)</h4>
+                        <h4>Produksi Cloud 24/7 (Vercel + Neon &amp; Docker)</h4>
                         <ul>
-                            <li><strong><code>Dockerfile</code> multi-stage</strong>: PHP 8.4 Apache + ekstensi <code>pdo_mysql</code>/<code>pdo_pgsql</code>/<code>intl</code>/<code>opcache</code> + Node 22 build Tailwind/Vite.</li>
-                            <li><strong><code>docker/apache.conf</code></strong>: mengarahkan <code>DocumentRoot</code> langsung ke <code>/var/www/html/public</code> dengan <code>mod_rewrite</code>.</li>
-                            <li><strong><code>docker/entrypoint.sh</code></strong>: konfigurasi <code>$PORT</code> dinamis, <code>migrate --force</code> otomatis, seeding otomatis pertama kali bila DB kosong, dan cache produksi.</li>
-                            <li>Siap dideploy ke <strong>Railway</strong> (<code>railway.json</code>), <strong>Render</strong> (<code>render.yaml</code>), maupun <strong>Fly.io</strong> (<code>fly.toml</code>).</li>
+                            <li><strong>Vercel Serverless (<code>vercel-php@0.8.0</code> / PHP 8.4)</strong>: berjalan aktif 24/7 via <code>papiama/vercel.json</code> &amp; <code>papiama/api/index.php</code> dengan aset Vite disajikan dari CDN (<code>dist/</code>).</li>
+                            <li><strong>Neon PostgreSQL Serverless</strong>: database cloud gratis &amp; permanen dengan <em>auto-migrate</em>, <em>auto-seed</em>, dan sinkronisasi sequence ID otomatis.</li>
+                            <li><strong><code>Dockerfile</code> 2-stage</strong>: PHP 8.4 Apache + Node 22 build Tailwind/Vite, siap dideploy ke platform Docker (Render, Railway, Fly.io).</li>
                         </ul>
                     </div>
                 </div>
@@ -1813,18 +1842,18 @@ Performa Adil   = snapshot pada day_index = 6 (hari ke-7 sejak posting) → view
 
                 <h3 id="bab-6-2">6.2 Use Case Diagram (UML) &amp; Skenario Use Case</h3>
                 <div class="diagram-box" data-filename="04-use-case-diagram-papiama">
-                    <svg viewBox="0 0 920 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Use Case Diagram Papiama Instagram Analytics">
+                    <svg viewBox="0 0 940 570" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Use Case Diagram Papiama Instagram Analytics">
                         <defs>
                             <marker id="ucArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#57534e"/>
                             </marker>
                         </defs>
                         <!-- System Boundary -->
-                        <rect x="175" y="16" width="560" height="440" rx="14" fill="#faf8f5" stroke="#29335c" stroke-width="2"/>
-                        <text x="455" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#29335c">Sistem Papiama Instagram Analytics</text>
+                        <rect x="172" y="14" width="576" height="542" rx="14" fill="#faf8f5" stroke="#29335c" stroke-width="2"/>
+                        <text x="460" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#29335c">Sistem Papiama Instagram Analytics</text>
 
                         <!-- Actor: Analis (Left Top) -->
-                        <g transform="translate(42,100)">
+                        <g transform="translate(40,120)">
                             <circle cx="32" cy="18" r="14" fill="#fff" stroke="#29335c" stroke-width="2"/>
                             <line x1="32" y1="32" x2="32" y2="72" stroke="#29335c" stroke-width="2"/>
                             <line x1="10" y1="46" x2="54" y2="46" stroke="#29335c" stroke-width="2"/>
@@ -1835,7 +1864,7 @@ Performa Adil   = snapshot pada day_index = 6 (hari ke-7 sejak posting) → view
                         </g>
 
                         <!-- Actor: Admin (Left Bottom) -->
-                        <g transform="translate(42,295)">
+                        <g transform="translate(40,365)">
                             <circle cx="32" cy="18" r="14" fill="#fef4f1" stroke="#e4572e" stroke-width="2"/>
                             <line x1="32" y1="32" x2="32" y2="72" stroke="#e4572e" stroke-width="2"/>
                             <line x1="10" y1="46" x2="54" y2="46" stroke="#e4572e" stroke-width="2"/>
@@ -1845,78 +1874,97 @@ Performa Adil   = snapshot pada day_index = 6 (hari ke-7 sejak posting) → view
                         </g>
 
                         <!-- Generalization arrow: Admin inherits Analis -->
-                        <line x1="74" y1="290" x2="74" y2="238" stroke="#29335c" stroke-width="1.6"/>
-                        <polygon points="74,234 67,246 81,246" fill="#fff" stroke="#29335c" stroke-width="1.6"/>
+                        <line x1="72" y1="360" x2="72" y2="262" stroke="#29335c" stroke-width="1.6"/>
+                        <polygon points="72,258 65,270 79,270" fill="#fff" stroke="#29335c" stroke-width="1.6"/>
 
-                        <!-- Actor: Meta Graph API (Right) -->
-                        <g transform="translate(770,285)">
-                            <rect x="0" y="0" width="134" height="72" rx="10" fill="#fff" stroke="#f3a712" stroke-width="2"/>
-                            <text x="67" y="25" text-anchor="middle" font-size="10.5" fill="#92400e">&lt;&lt;external system&gt;&gt;</text>
-                            <text x="67" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#1c1917">Meta Instagram</text>
-                            <text x="67" y="60" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c1917">Graph API</text>
+                        <!-- Actor: Google Gemini AI API (Right Top) -->
+                        <g transform="translate(784,212)">
+                            <rect x="0" y="0" width="142" height="70" rx="10" fill="#fef4f1" stroke="#e4572e" stroke-width="2"/>
+                            <text x="71" y="23" text-anchor="middle" font-size="10" fill="#ae3112">&lt;&lt;external system&gt;&gt;</text>
+                            <text x="71" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#1c1917">Google Gemini</text>
+                            <text x="71" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c1917">AI API</text>
+                        </g>
+
+                        <!-- Actor: Meta Graph API v22 (Right Bottom) -->
+                        <g transform="translate(784,394)">
+                            <rect x="0" y="0" width="142" height="72" rx="10" fill="#fff" stroke="#f3a712" stroke-width="2"/>
+                            <text x="71" y="24" text-anchor="middle" font-size="10" fill="#92400e">&lt;&lt;external system&gt;&gt;</text>
+                            <text x="71" y="43" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1c1917">Meta Instagram</text>
+                            <text x="71" y="59" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1c1917">Graph API v22</text>
                         </g>
 
                         <!-- Use Cases: Common (Analis + Admin) -->
-                        <ellipse cx="345" cy="84" rx="112" ry="22" fill="#fff" stroke="#29335c" stroke-width="1.6"/>
-                        <text x="345" y="88" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1917">UC-01 Login &amp; Otorisasi</text>
+                        <ellipse cx="340" cy="78" rx="115" ry="21" fill="#fff" stroke="#29335c" stroke-width="1.6"/>
+                        <text x="340" y="82" text-anchor="middle" font-size="10.8" font-weight="600" fill="#1c1917">UC-01 Login &amp; Otorisasi</text>
 
-                        <ellipse cx="345" cy="138" rx="122" ry="22" fill="#fff" stroke="#29335c" stroke-width="1.6"/>
-                        <text x="345" y="142" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1917">UC-02 Lihat Dashboard Analitik</text>
+                        <ellipse cx="340" cy="130" rx="124" ry="21" fill="#fff" stroke="#29335c" stroke-width="1.6"/>
+                        <text x="340" y="134" text-anchor="middle" font-size="10.8" font-weight="600" fill="#1c1917">UC-02 Lihat Dashboard Analitik</text>
 
-                        <ellipse cx="345" cy="192" rx="125" ry="22" fill="#fff" stroke="#29335c" stroke-width="1.6"/>
-                        <text x="345" y="196" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1917">UC-03 Jelajah &amp; Filter Postingan</text>
+                        <ellipse cx="340" cy="184" rx="126" ry="21" fill="#fff" stroke="#29335c" stroke-width="1.6"/>
+                        <text x="340" y="188" text-anchor="middle" font-size="10.8" font-weight="600" fill="#1c1917">UC-03 Jelajah &amp; Filter Postingan</text>
 
-                        <ellipse cx="610" cy="192" rx="106" ry="22" fill="#fef4f1" stroke="#e4572e" stroke-width="1.4"/>
-                        <text x="610" y="196" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ae3112">UC-04 Kunci Kategori Manual</text>
+                        <ellipse cx="622" cy="184" rx="106" ry="21" fill="#fef4f1" stroke="#e4572e" stroke-width="1.4"/>
+                        <text x="622" y="188" text-anchor="middle" font-size="10.2" font-weight="600" fill="#ae3112">UC-04 Kunci Kategori Manual</text>
 
-                        <ellipse cx="345" cy="246" rx="130" ry="22" fill="#fff" stroke="#29335c" stroke-width="1.6"/>
-                        <text x="345" y="250" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1917">UC-05 Analisis 5 Dimensi &amp; Heatmap</text>
+                        <ellipse cx="340" cy="244" rx="132" ry="21" fill="#fff" stroke="#29335c" stroke-width="1.6"/>
+                        <text x="340" y="248" text-anchor="middle" font-size="10.8" font-weight="600" fill="#1c1917">UC-05 Analisis 5 Dimensi &amp; Heatmap</text>
 
-                        <ellipse cx="345" cy="300" rx="132" ry="22" fill="#fff" stroke="#29335c" stroke-width="1.6"/>
-                        <text x="345" y="304" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1917">UC-06 Tinjau &amp; Update Rekomendasi</text>
+                        <ellipse cx="622" cy="244" rx="108" ry="21" fill="#fef4f1" stroke="#e4572e" stroke-width="1.5"/>
+                        <text x="622" y="248" text-anchor="middle" font-size="10.2" font-weight="600" fill="#ae3112">UC-06 Analisis Insight AI (Gemini)</text>
+
+                        <ellipse cx="340" cy="300" rx="138" ry="21" fill="#fff" stroke="#29335c" stroke-width="1.6"/>
+                        <text x="340" y="304" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1c1917">UC-07 Tinjau &amp; Generate Rekomendasi</text>
+
+                        <ellipse cx="340" cy="356" rx="142" ry="21" fill="#dcfce7" stroke="#166534" stroke-width="1.6"/>
+                        <text x="340" y="360" text-anchor="middle" font-size="10.5" font-weight="600" fill="#166534">UC-08 Perencana &amp; Kalender Konten</text>
 
                         <!-- Use Cases: Admin Only -->
-                        <ellipse cx="345" cy="356" rx="128" ry="22" fill="#fef4f1" stroke="#e4572e" stroke-width="1.6"/>
-                        <text x="345" y="360" text-anchor="middle" font-size="11" font-weight="600" fill="#ae3112">UC-07 Kelola Akun IG &amp; Token</text>
+                        <ellipse cx="340" cy="426" rx="140" ry="21" fill="#fef4f1" stroke="#e4572e" stroke-width="1.6"/>
+                        <text x="340" y="430" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ae3112">UC-09 Kelola Akun IG &amp; Reset Data</text>
 
-                        <ellipse cx="610" cy="322" rx="108" ry="22" fill="#fef4f1" stroke="#e4572e" stroke-width="1.6"/>
-                        <text x="610" y="326" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ae3112">UC-08 Sinkronisasi &amp; Log</text>
+                        <ellipse cx="622" cy="426" rx="108" ry="21" fill="#fef4f1" stroke="#e4572e" stroke-width="1.6"/>
+                        <text x="622" y="430" text-anchor="middle" font-size="10.2" font-weight="600" fill="#ae3112">UC-10 Sinkronisasi API &amp; Log</text>
 
-                        <ellipse cx="345" cy="410" rx="130" ry="22" fill="#fef4f1" stroke="#e4572e" stroke-width="1.6"/>
-                        <text x="345" y="414" text-anchor="middle" font-size="11" font-weight="600" fill="#ae3112">UC-09 Kelola Kategori &amp; Kata Kunci</text>
+                        <ellipse cx="340" cy="492" rx="134" ry="21" fill="#fef4f1" stroke="#e4572e" stroke-width="1.6"/>
+                        <text x="340" y="496" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ae3112">UC-11 Kelola Kategori &amp; Kata Kunci</text>
 
-                        <ellipse cx="610" cy="410" rx="102" ry="22" fill="#fef4f1" stroke="#e4572e" stroke-width="1.6"/>
-                        <text x="610" y="414" text-anchor="middle" font-size="11" font-weight="600" fill="#ae3112">UC-10 Kelola Pengguna</text>
+                        <ellipse cx="622" cy="492" rx="104" ry="21" fill="#fef4f1" stroke="#e4572e" stroke-width="1.6"/>
+                        <text x="622" y="496" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ae3112">UC-12 Kelola Pengguna</text>
 
                         <!-- Associations Analis -->
-                        <line x1="98" y1="138" x2="233" y2="84" stroke="#29335c" stroke-width="1.4"/>
-                        <line x1="98" y1="145" x2="223" y2="138" stroke="#29335c" stroke-width="1.4"/>
-                        <line x1="98" y1="152" x2="220" y2="192" stroke="#29335c" stroke-width="1.4"/>
-                        <line x1="98" y1="160" x2="215" y2="246" stroke="#29335c" stroke-width="1.4"/>
-                        <line x1="98" y1="168" x2="213" y2="300" stroke="#29335c" stroke-width="1.4"/>
+                        <line x1="96" y1="158" x2="225" y2="78" stroke="#29335c" stroke-width="1.35"/>
+                        <line x1="96" y1="164" x2="216" y2="130" stroke="#29335c" stroke-width="1.35"/>
+                        <line x1="96" y1="170" x2="214" y2="184" stroke="#29335c" stroke-width="1.35"/>
+                        <line x1="96" y1="178" x2="208" y2="244" stroke="#29335c" stroke-width="1.35"/>
+                        <line x1="96" y1="186" x2="202" y2="300" stroke="#29335c" stroke-width="1.35"/>
+                        <line x1="96" y1="194" x2="198" y2="356" stroke="#166534" stroke-width="1.4"/>
 
                         <!-- Associations Admin -->
-                        <line x1="98" y1="342" x2="217" y2="356" stroke="#e4572e" stroke-width="1.5"/>
-                        <line x1="98" y1="355" x2="215" y2="410" stroke="#e4572e" stroke-width="1.5"/>
-                        <path d="M 98 368 L 160 444 L 518 444 L 545 426" fill="none" stroke="#e4572e" stroke-width="1.4"/>
+                        <line x1="96" y1="414" x2="200" y2="426" stroke="#e4572e" stroke-width="1.5"/>
+                        <line x1="96" y1="426" x2="206" y2="492" stroke="#e4572e" stroke-width="1.5"/>
+                        <path d="M 96 440 L 154 536 L 545 536 L 575 512" fill="none" stroke="#e4572e" stroke-width="1.4"/>
 
-                        <!-- Include / Extend -->
-                        <line x1="504" y1="192" x2="472" y2="192" stroke="#57534e" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ucArr)"/>
-                        <text x="488" y="182" text-anchor="middle" font-size="9.2" fill="#57534e">&lt;&lt;extend&gt;&gt;</text>
+                        <!-- Extend / Include -->
+                        <line x1="516" y1="184" x2="468" y2="184" stroke="#57534e" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ucArr)"/>
+                        <text x="492" y="175" text-anchor="middle" font-size="9" fill="#57534e">&lt;&lt;extend&gt;&gt;</text>
 
-                        <line x1="470" y1="350" x2="512" y2="332" stroke="#57534e" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ucArr)"/>
-                        <text x="492" y="330" text-anchor="middle" font-size="9.2" fill="#57534e">&lt;&lt;include&gt;&gt;</text>
+                        <line x1="514" y1="244" x2="474" y2="244" stroke="#57534e" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ucArr)"/>
+                        <text x="494" y="235" text-anchor="middle" font-size="9" fill="#57534e">&lt;&lt;extend&gt;&gt;</text>
 
-                        <!-- External API connection -->
-                        <line x1="718" y1="322" x2="770" y2="322" stroke="#f3a712" stroke-width="2"/>
+                        <line x1="480" y1="426" x2="512" y2="426" stroke="#57534e" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ucArr)"/>
+                        <text x="496" y="416" text-anchor="middle" font-size="9" fill="#57534e">&lt;&lt;include&gt;&gt;</text>
+
+                        <!-- External API connections -->
+                        <line x1="730" y1="244" x2="784" y2="244" stroke="#e4572e" stroke-width="2"/>
+                        <line x1="730" y1="426" x2="784" y2="426" stroke="#f3a712" stroke-width="2"/>
                     </svg>
-                    <div class="diagram-caption">Gambar 6.1 — Use Case Diagram Sistem Papiama Instagram Analytics (Aktor: Analis, Admin, dan Meta Graph API).</div>
+                    <div class="diagram-caption">Gambar 6.1 — Use Case Diagram Sistem Papiama Instagram Analytics (Aktor: Analis, Admin, Meta Graph API v22, dan Google Gemini AI API).</div>
                 </div>
 
                 <div class="table-wrap">
                     <table>
                         <thead>
-                            <tr><th style="width:68px;">Kode</th><th style="width:175px;">Nama Use Case</th><th style="width:105px;">Aktor</th><th>Alur Singkat &amp; Kondisi Akhir (Postcondition)</th></tr>
+                            <tr><th style="width:68px;">Kode</th><th style="width:185px;">Nama Use Case</th><th style="width:115px;">Aktor</th><th>Alur Singkat &amp; Kondisi Akhir (Postcondition)</th></tr>
                         </thead>
                         <tbody>
                             <tr><td><code>UC-01</code></td><td>Login &amp; Otorisasi</td><td>Analis, Admin</td><td>Memverifikasi email &amp; password (Bcrypt) pada tabel <code>users</code>, memperbarui <code>last_login_at</code>, dan membuat sesi sesuai peran.</td></tr>
@@ -1924,119 +1972,141 @@ Performa Adil   = snapshot pada day_index = 6 (hari ke-7 sejak posting) → view
                             <tr><td><code>UC-03</code></td><td>Jelajah &amp; Filter Postingan</td><td>Analis, Admin</td><td>Mencari caption, menyaring format/kategori/hashtag, beralih mode Grid vs Tabel, serta membuka detail metrik harian postingan.</td></tr>
                             <tr><td><code>UC-04</code></td><td>Kunci Kategori Manual</td><td>Analis, Admin</td><td>Mengubah kategori pada detail postingan → menyimpan <code>category_id</code> baru dan menyetel <code>category_locked = true</code>.</td></tr>
                             <tr><td><code>UC-05</code></td><td>Analisis 5 Dimensi &amp; Heatmap</td><td>Analis, Admin</td><td>Membandingkan rata-rata <code>views_7d</code> &amp; <em>Performance Index</em> per format, kategori, hashtag, caption, serta heatmap hari × jam.</td></tr>
-                            <tr><td><code>UC-06</code></td><td>Tinjau &amp; Update Rekomendasi</td><td>Analis, Admin</td><td>Melihat alasan &amp; 3 postingan referensi, lalu mengubah status (<code>diterima</code>/<code>ditolak</code>/<code>dibuat</code>) beserta <code>reviewed_by</code> &amp; <code>reviewed_at</code>.</td></tr>
-                            <tr><td><code>UC-07</code></td><td>Kelola Akun IG &amp; Token</td><td>Admin</td><td>Menambah/mengubah akun IG, memantau sisa masa berlaku token, mengenkripsi <code>access_token</code>, dan menguji koneksi.</td></tr>
-                            <tr><td><code>UC-08</code></td><td>Sinkronisasi Data &amp; Log</td><td>Admin, Meta API</td><td>Menarik profil, media, insight kumulatif &amp; harian ke database serta mencatat hasil eksekusi pada tabel <code>sync_logs</code>.</td></tr>
-                            <tr><td><code>UC-09</code></td><td>Kelola Kategori &amp; Kata Kunci</td><td>Admin</td><td>Menambah/mengubah kategori beserta <code>keywords</code> JSON dan menjalankan pratinjau klasifikasi ulang (melewati post terkunci).</td></tr>
-                            <tr><td><code>UC-10</code></td><td>Kelola Pengguna</td><td>Admin</td><td>Menambah, mengubah peran/status aktif, mengganti password, atau menghapus akun pengguna lain (proteksi hapus diri sendiri).</td></tr>
+                            <tr><td><code>UC-06</code></td><td>Analisis Insight AI (Gemini)</td><td>Analis, Admin, Gemini AI</td><td>Mengirim konteks metrik tab aktif (dan pertanyaan opsional) ke Google Gemini API → menampilkan ringkasan, temuan utama, rekomendasi aksi, dan peringatan.</td></tr>
+                            <tr><td><code>UC-07</code></td><td>Tinjau &amp; Generate Rekomendasi</td><td>Analis, Admin</td><td>Menghasilkan rekomendasi instan dari data aktual (<code>RecommendationEngineService</code>), melihat 3 post referensi, dan memperbarui status (<code>diterima</code>/<code>ditolak</code>/<code>dibuat</code>).</td></tr>
+                            <tr><td><code>UC-08</code></td><td>Perencana &amp; Kalender Konten</td><td>Analis, Admin</td><td>Membuat/mengubah/menghapus rencana konten (<code>/perencanaan</code>), memperbarui status produksi (<code>ide→draf→siap→tayang</code>), memantau status <em>Lewat Jadwal</em>, dan melihat/menggeser jadwal pada kalender bulanan (<code>/kalender</code>).</td></tr>
+                            <tr><td><code>UC-09</code></td><td>Kelola Akun IG &amp; Reset Data</td><td>Admin</td><td>Menambah/mengubah akun IG, memantau masa berlaku token, mengenkripsi <code>access_token</code>, uji koneksi API, serta mereset data analitik lama sebelum sinkronisasi akun nyata.</td></tr>
+                            <tr><td><code>UC-10</code></td><td>Sinkronisasi API v22 &amp; Log</td><td>Admin, Meta API</td><td>Menarik profil, media, insight akun (<em>time-series</em> &amp; <em>total-value</em>), dan insight per media via <code>InstagramGraphService</code>, mencatat laporan detail &amp; audit ke <code>sync_logs</code>.</td></tr>
+                            <tr><td><code>UC-11</code></td><td>Kelola Kategori &amp; Kata Kunci</td><td>Admin</td><td>Menambah/mengubah kategori beserta <code>keywords</code> JSON dan menjalankan klasifikasi ulang otomatis (melewati post terkunci).</td></tr>
+                            <tr><td><code>UC-12</code></td><td>Kelola Pengguna</td><td>Admin</td><td>Menambah, mengubah peran/status aktif, mengganti password, atau menghapus akun pengguna lain (proteksi hapus diri sendiri).</td></tr>
                         </tbody>
                     </table>
                 </div>
 
                 <h3 id="bab-6-3">6.3 Activity Diagram (Swimlane)</h3>
                 <div class="diagram-box" data-filename="05-activity-diagram-swimlane">
-                    <svg viewBox="0 0 920 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Activity Diagram Swimlane Sinkronisasi dan Tindak Lanjut Rekomendasi">
+                    <svg viewBox="0 0 940 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Activity Diagram Swimlane Sinkronisasi, Analisis AI, Rekomendasi Instan, dan Perencana Konten">
                         <defs>
                             <marker id="actArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#29335c"/>
                             </marker>
                         </defs>
                         <!-- 4 Swimlanes -->
-                        <rect x="10" y="10" width="225" height="380" fill="#fff" stroke="#d6ccc0" stroke-width="1.5"/>
-                        <rect x="235" y="10" width="245" height="380" fill="#fcfbf9" stroke="#d6ccc0" stroke-width="1.5"/>
-                        <rect x="480" y="10" width="215" height="380" fill="#fff" stroke="#d6ccc0" stroke-width="1.5"/>
-                        <rect x="695" y="10" width="215" height="380" fill="#fcfbf9" stroke="#d6ccc0" stroke-width="1.5"/>
+                        <rect x="10" y="10" width="225" height="480" fill="#fff" stroke="#d6ccc0" stroke-width="1.5"/>
+                        <rect x="235" y="10" width="255" height="480" fill="#fcfbf9" stroke="#d6ccc0" stroke-width="1.5"/>
+                        <rect x="490" y="10" width="220" height="480" fill="#fff" stroke="#d6ccc0" stroke-width="1.5"/>
+                        <rect x="710" y="10" width="220" height="480" fill="#fcfbf9" stroke="#d6ccc0" stroke-width="1.5"/>
 
                         <!-- Swimlane Headers -->
                         <rect x="10" y="10" width="225" height="32" fill="#29335c"/>
                         <text x="122" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">Admin / Analis</text>
 
-                        <rect x="235" y="10" width="245" height="32" fill="#e4572e"/>
-                        <text x="357" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">Sistem Laravel &amp; Analitik</text>
+                        <rect x="235" y="10" width="255" height="32" fill="#e4572e"/>
+                        <text x="362" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">Sistem Laravel &amp; Services</text>
 
-                        <rect x="480" y="10" width="215" height="32" fill="#f3a712"/>
-                        <text x="587" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c1917">Meta Graph API / Sumber</text>
+                        <rect x="490" y="10" width="220" height="32" fill="#f3a712"/>
+                        <text x="600" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#1c1917">External API (Meta v22 / Gemini)</text>
 
-                        <rect x="695" y="10" width="215" height="32" fill="#669bbc"/>
-                        <text x="802" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">Database MySQL (papiama)</text>
+                        <rect x="710" y="10" width="220" height="32" fill="#669bbc"/>
+                        <text x="820" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Database (PostgreSQL / MySQL)</text>
 
                         <!-- Start Node -->
-                        <circle cx="122" cy="64" r="9" fill="#1c1917"/>
-                        <!-- A1 -->
-                        <rect x="34" y="88" width="176" height="38" rx="14" fill="#fef4f1" stroke="#e4572e" stroke-width="1.5"/>
-                        <text x="122" y="105" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1c1917">Klik "Sinkronisasi Sekarang"</text>
-                        <text x="122" y="119" text-anchor="middle" font-size="9.5" fill="#57534e">(atau jadwal harian 02.00)</text>
+                        <circle cx="122" cy="60" r="9" fill="#1c1917"/>
 
-                        <!-- S1 -->
-                        <rect x="255" y="88" width="205" height="38" rx="14" fill="#fff" stroke="#29335c" stroke-width="1.5"/>
-                        <text x="357" y="105" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1c1917">Dekripsi Token &amp; Validasi Akun</text>
-                        <text x="357" y="119" text-anchor="middle" font-size="9.5" fill="#57534e">is_active = true</text>
+                        <!-- Row 1: Sync -->
+                        <rect x="30" y="82" width="184" height="38" rx="14" fill="#fef4f1" stroke="#e4572e" stroke-width="1.5"/>
+                        <text x="122" y="99" text-anchor="middle" font-size="10.2" font-weight="600" fill="#1c1917">Klik "Sinkronisasi Sekarang"</text>
+                        <text x="122" y="113" text-anchor="middle" font-size="9.2" fill="#57534e">(atau Reset Data Analitik)</text>
 
-                        <!-- M1 -->
-                        <rect x="498" y="88" width="178" height="38" rx="14" fill="#fff" stroke="#f3a712" stroke-width="1.6"/>
-                        <text x="587" y="105" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1c1917">Ambil Profil, Media &amp;</text>
-                        <text x="587" y="119" text-anchor="middle" font-size="9.5" fill="#57534e">Insight Kumulatif / Harian</text>
+                        <rect x="255" y="82" width="215" height="38" rx="14" fill="#fff" stroke="#29335c" stroke-width="1.5"/>
+                        <text x="362" y="99" text-anchor="middle" font-size="10.2" font-weight="600" fill="#1c1917">InstagramGraphService</text>
+                        <text x="362" y="113" text-anchor="middle" font-size="9.2" fill="#57534e">Dekripsi token IGAA/EAA &amp; validasi</text>
+
+                        <rect x="508" y="82" width="184" height="38" rx="14" fill="#fff" stroke="#f3a712" stroke-width="1.6"/>
+                        <text x="600" y="99" text-anchor="middle" font-size="10.2" font-weight="600" fill="#1c1917">Meta Graph API v22.0</text>
+                        <text x="600" y="113" text-anchor="middle" font-size="9.2" fill="#57534e">Profil, Media &amp; Insights (TS + Total)</text>
 
                         <!-- Decision API OK? -->
-                        <polygon points="587,144 630,168 587,192 544,168" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
-                        <text x="587" y="171" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">OK?</text>
+                        <polygon points="600,136 642,158 600,180 558,158" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
+                        <text x="600" y="161" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">OK?</text>
 
                         <!-- Fail branch -> DB sync_logs gagal -->
-                        <rect x="713" y="149" width="178" height="38" rx="12" fill="#fee2e2" stroke="#991b1b" stroke-width="1.4"/>
-                        <text x="802" y="166" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">Catat sync_logs (gagal)</text>
-                        <text x="802" y="180" text-anchor="middle" font-size="9.2" fill="#7f1d1d">Simpan kode error &amp; retry</text>
+                        <rect x="728" y="139" width="184" height="38" rx="12" fill="#fee2e2" stroke="#991b1b" stroke-width="1.4"/>
+                        <text x="820" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">Catat sync_logs (gagal)</text>
+                        <text x="820" y="170" text-anchor="middle" font-size="9" fill="#7f1d1d">Simpan pesan error &amp; tampilkan UI</text>
 
-                        <!-- S2: Parse & Classify -->
-                        <rect x="255" y="206" width="205" height="44" rx="14" fill="#fff" stroke="#29335c" stroke-width="1.5"/>
-                        <text x="357" y="224" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1c1917">Ekstrak #Hashtag &amp; Klasifikasi</text>
-                        <text x="357" y="239" text-anchor="middle" font-size="9.5" fill="#57534e">Lewati jika category_locked = 1</text>
+                        <!-- Row 2: Classify & Upsert -->
+                        <rect x="255" y="196" width="215" height="42" rx="14" fill="#fff" stroke="#29335c" stroke-width="1.5"/>
+                        <text x="362" y="213" text-anchor="middle" font-size="10.2" font-weight="600" fill="#1c1917">Ekstrak #Hashtag &amp; Klasifikasi</text>
+                        <text x="362" y="228" text-anchor="middle" font-size="9.2" fill="#57534e">Lewati jika category_locked = 1</text>
 
-                        <!-- D2: Upsert posts & metrics -->
-                        <rect x="713" y="206" width="178" height="44" rx="12" fill="#f2f4f9" stroke="#29335c" stroke-width="1.5"/>
-                        <text x="802" y="224" text-anchor="middle" font-size="10" font-weight="700" fill="#29335c">Upsert posts, post_metrics,</text>
-                        <text x="802" y="239" text-anchor="middle" font-size="9.3" fill="#57534e">account_metrics &amp; sync_logs</text>
+                        <rect x="728" y="196" width="184" height="42" rx="12" fill="#f2f4f9" stroke="#29335c" stroke-width="1.5"/>
+                        <text x="820" y="213" text-anchor="middle" font-size="10" font-weight="700" fill="#29335c">Upsert posts, post_metrics,</text>
+                        <text x="820" y="228" text-anchor="middle" font-size="9.1" fill="#57534e">account_metrics &amp; sync_logs</text>
 
-                        <!-- S3: Hitung skor & rekomendasi -->
-                        <rect x="255" y="274" width="205" height="44" rx="14" fill="#fef4f1" stroke="#e4572e" stroke-width="1.6"/>
-                        <text x="357" y="292" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ae3112">Hitung Skor Popularitas 0–100</text>
-                        <text x="357" y="307" text-anchor="middle" font-size="9.5" fill="#57534e">&amp; Generate Rekomendasi Rule-Based</text>
+                        <!-- Row 3: Analisis & AI Gemini -->
+                        <rect x="30" y="258" width="184" height="42" rx="14" fill="#fff" stroke="#29335c" stroke-width="1.5"/>
+                        <text x="122" y="275" text-anchor="middle" font-size="10.2" font-weight="600" fill="#1c1917">Buka Analisis &amp; Klik</text>
+                        <text x="122" y="290" text-anchor="middle" font-size="9.2" fill="#57534e">"Analisis AI" / "Generate Rekom."</text>
 
-                        <!-- A2: Analis review -->
-                        <rect x="34" y="274" width="176" height="44" rx="14" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
-                        <text x="122" y="292" text-anchor="middle" font-size="10.5" font-weight="600" fill="#166534">Tinjau Dashboard &amp; Tandai</text>
-                        <text x="122" y="307" text-anchor="middle" font-size="9.5" fill="#166534">Rekomendasi (Diterima/Dibuat)</text>
+                        <rect x="255" y="258" width="215" height="42" rx="14" fill="#fef4f1" stroke="#e4572e" stroke-width="1.6"/>
+                        <text x="362" y="275" text-anchor="middle" font-size="10.2" font-weight="600" fill="#ae3112">Hitung Skor 0–100 &amp; Susun Konteks</text>
+                        <text x="362" y="290" text-anchor="middle" font-size="9.1" fill="#57534e">GeminiAnalysis + RecommendationEngine</text>
 
-                        <!-- D3: Update recommendations -->
-                        <rect x="713" y="334" width="178" height="38" rx="12" fill="#f2f4f9" stroke="#29335c" stroke-width="1.5"/>
-                        <text x="802" y="351" text-anchor="middle" font-size="10" font-weight="700" fill="#29335c">Update recommendations</text>
-                        <text x="802" y="365" text-anchor="middle" font-size="9.2" fill="#57534e">(status, reviewed_by, reviewed_at)</text>
+                        <rect x="508" y="258" width="184" height="42" rx="14" fill="#fef4f1" stroke="#e4572e" stroke-width="1.5"/>
+                        <text x="600" y="275" text-anchor="middle" font-size="10.2" font-weight="600" fill="#ae3112">Google Gemini AI API</text>
+                        <text x="600" y="290" text-anchor="middle" font-size="9.1" fill="#57534e">Ringkasan, Temuan &amp; Aksi (JSON)</text>
+
+                        <!-- Row 4: Save Rec & Review -->
+                        <rect x="728" y="320" width="184" height="42" rx="12" fill="#f2f4f9" stroke="#29335c" stroke-width="1.5"/>
+                        <text x="820" y="337" text-anchor="middle" font-size="10" font-weight="700" fill="#29335c">Simpan recommendations</text>
+                        <text x="820" y="352" text-anchor="middle" font-size="9.1" fill="#57534e">+ relasi post &amp; hashtag referensi</text>
+
+                        <rect x="30" y="320" width="184" height="42" rx="14" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
+                        <text x="122" y="337" text-anchor="middle" font-size="10.2" font-weight="600" fill="#166534">Tinjau Rekomendasi &amp; Buat</text>
+                        <text x="122" y="352" text-anchor="middle" font-size="9.2" fill="#166534">Jadwal di Perencana / Kalender</text>
+
+                        <!-- Row 5: Planner Service & Save ContentPlan -->
+                        <rect x="255" y="384" width="215" height="42" rx="14" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
+                        <text x="362" y="401" text-anchor="middle" font-size="10.2" font-weight="600" fill="#166534">ContentPlannerService</text>
+                        <text x="362" y="416" text-anchor="middle" font-size="9.1" fill="#166534">Normalisasi hashtag, status &amp; kalender</text>
+
+                        <rect x="728" y="384" width="184" height="42" rx="12" fill="#f2f4f9" stroke="#29335c" stroke-width="1.5"/>
+                        <text x="820" y="401" text-anchor="middle" font-size="10" font-weight="700" fill="#29335c">Simpan content_plans &amp;</text>
+                        <text x="820" y="416" text-anchor="middle" font-size="9.1" fill="#57534e">Update status recommendations</text>
 
                         <!-- End Node -->
-                        <circle cx="122" cy="353" r="10" fill="#fff" stroke="#1c1917" stroke-width="2"/>
-                        <circle cx="122" cy="353" r="6" fill="#1c1917"/>
+                        <circle cx="122" cy="458" r="10" fill="#fff" stroke="#1c1917" stroke-width="2"/>
+                        <circle cx="122" cy="458" r="6" fill="#1c1917"/>
 
                         <!-- Arrows -->
-                        <line x1="122" y1="73" x2="122" y2="86" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
-                        <line x1="210" y1="107" x2="253" y2="107" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
-                        <line x1="460" y1="107" x2="496" y2="107" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
-                        <line x1="587" y1="126" x2="587" y2="142" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
-                        <!-- No -->
-                        <line x1="630" y1="168" x2="711" y2="168" stroke="#991b1b" stroke-width="1.5" marker-end="url(#actArr)"/>
-                        <text x="668" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">Gagal</text>
-                        <!-- Yes -->
-                        <path d="M 544 168 L 357 168 L 357 204" fill="none" stroke="#166534" stroke-width="1.5" marker-end="url(#actArr)"/>
-                        <text x="455" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">Berhasil</text>
-                        <!-- S2 -> D2 -->
-                        <line x1="460" y1="228" x2="711" y2="228" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
-                        <!-- D2 -> S3 -->
-                        <path d="M 802 250 L 802 263 L 357 263 L 357 272" fill="none" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
-                        <!-- S3 -> A2 -->
-                        <line x1="255" y1="296" x2="212" y2="296" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
-                        <!-- A2 -> D3 -> End -->
-                        <path d="M 122 318 L 122 332 L 711 332 L 711 353 L 713 353" fill="none" stroke="#29335c" stroke-width="1.4" marker-end="url(#actArr)"/>
-                        <line x1="713" y1="364" x2="134" y2="364" stroke="#29335c" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#actArr)"/>
+                        <line x1="122" y1="69" x2="122" y2="80" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
+                        <line x1="214" y1="101" x2="253" y2="101" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
+                        <line x1="470" y1="101" x2="506" y2="101" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
+                        <line x1="600" y1="120" x2="600" y2="134" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
+                        <!-- Fail -->
+                        <line x1="642" y1="158" x2="726" y2="158" stroke="#991b1b" stroke-width="1.5" marker-end="url(#actArr)"/>
+                        <text x="684" y="152" text-anchor="middle" font-size="9.2" font-weight="700" fill="#991b1b">Gagal</text>
+                        <!-- OK -->
+                        <path d="M 558 158 L 362 158 L 362 194" fill="none" stroke="#166534" stroke-width="1.5" marker-end="url(#actArr)"/>
+                        <text x="462" y="152" text-anchor="middle" font-size="9.2" font-weight="700" fill="#166534">Berhasil</text>
+                        <!-- Classify -> DB -->
+                        <line x1="470" y1="217" x2="726" y2="217" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
+                        <!-- DB -> User Analysis -->
+                        <path d="M 820 238 L 820 248 L 122 248 L 122 256" fill="none" stroke="#29335c" stroke-width="1.4" marker-end="url(#actArr)"/>
+                        <!-- User Analysis -> Service -> Gemini -->
+                        <line x1="214" y1="279" x2="253" y2="279" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
+                        <line x1="470" y1="279" x2="506" y2="279" stroke="#e4572e" stroke-width="1.5" marker-end="url(#actArr)"/>
+                        <!-- Gemini / Service -> Save Recommendations -->
+                        <path d="M 600 300 L 600 310 L 820 310 L 820 318" fill="none" stroke="#29335c" stroke-width="1.4" marker-end="url(#actArr)"/>
+                        <!-- Save Rec -> User Review & Plan -->
+                        <line x1="728" y1="341" x2="216" y2="341" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
+                        <!-- User Plan -> ContentPlannerService -> DB -> End -->
+                        <path d="M 122 362 L 122 405 L 253 405" fill="none" stroke="#166534" stroke-width="1.5" marker-end="url(#actArr)"/>
+                        <line x1="470" y1="405" x2="726" y2="405" stroke="#166534" stroke-width="1.5" marker-end="url(#actArr)"/>
+                        <path d="M 820 426 L 820 458 L 134 458" fill="none" stroke="#29335c" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#actArr)"/>
                     </svg>
-                    <div class="diagram-caption">Gambar 6.2 — Activity Diagram Swimlane Proses Sinkronisasi Data Instagram, Klasifikasi Otomatis, dan Tindak Lanjut Rekomendasi.</div>
+                    <div class="diagram-caption">Gambar 6.2 — Activity Diagram Swimlane Alur End-to-End: Sinkronisasi Meta Graph API v22, Analisis AI Gemini, Rekomendasi Instan, hingga Penjadwalan Perencana Konten.</div>
                 </div>
 
                 <h3 id="bab-6-4">6.4 Sequence Diagram (UML)</h3>
@@ -2133,155 +2203,219 @@ Performa Adil   = snapshot pada day_index = 6 (hari ke-7 sejak posting) → view
 
                 <h3 id="bab-6-5">6.5 Class Diagram (UML)</h3>
                 <div class="diagram-box" data-filename="07-class-diagram-uml-papiama">
-                    <svg viewBox="0 0 930 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Class Diagram UML Papiama Instagram Analytics">
+                    <svg viewBox="0 0 960 575" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Class Diagram UML Papiama Instagram Analytics Lengkap">
+                        <!-- ROW 1: MODELS -->
                         <!-- Class: User -->
-                        <g transform="translate(15,15)">
-                            <rect width="190" height="118" rx="6" fill="#fff" stroke="#29335c" stroke-width="1.6"/>
-                            <rect width="190" height="24" rx="6" fill="#29335c"/>
-                            <text x="95" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">User</text>
-                            <text x="8" y="40" font-size="9.5" fill="#1c1917">+ id, name, email : string</text>
-                            <text x="8" y="53" font-size="9.5" fill="#1c1917">+ role : enum(admin|analis)</text>
-                            <text x="8" y="66" font-size="9.5" fill="#1c1917">+ is_active : bool</text>
-                            <text x="8" y="79" font-size="9.5" fill="#1c1917">- password : hashed</text>
-                            <line x1="0" y1="88" x2="190" y2="88" stroke="#d6ccc0"/>
-                            <text x="8" y="103" font-size="9.5" fill="#ae3112">+ reviewedRecommendations()</text>
+                        <g transform="translate(14,14)">
+                            <rect width="192" height="114" rx="6" fill="#fff" stroke="#29335c" stroke-width="1.6"/>
+                            <rect width="192" height="23" rx="6" fill="#29335c"/>
+                            <text x="96" y="15.5" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">User</text>
+                            <text x="8" y="38" font-size="9.3" fill="#1c1917">+ id, name, email : string</text>
+                            <text x="8" y="51" font-size="9.3" fill="#1c1917">+ role : enum(admin|analis)</text>
+                            <text x="8" y="64" font-size="9.3" fill="#1c1917">+ is_active : bool</text>
+                            <text x="8" y="77" font-size="9.3" fill="#1c1917">- password : hashed</text>
+                            <line x1="0" y1="86" x2="192" y2="86" stroke="#d6ccc0"/>
+                            <text x="8" y="102" font-size="9.3" fill="#ae3112">+ reviewedRecommendations()</text>
                         </g>
 
                         <!-- Class: InstagramAccount -->
-                        <g transform="translate(230,15)">
-                            <rect width="215" height="132" rx="6" fill="#fff" stroke="#29335c" stroke-width="1.6"/>
-                            <rect width="215" height="24" rx="6" fill="#29335c"/>
-                            <text x="107" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">InstagramAccount</text>
-                            <text x="8" y="40" font-size="9.5" fill="#1c1917">+ ig_user_id, username, name</text>
-                            <text x="8" y="53" font-size="9.5" fill="#1c1917">- access_token : encrypted</text>
-                            <text x="8" y="66" font-size="9.5" fill="#1c1917">+ token_expires_at, is_active</text>
-                            <line x1="0" y1="76" x2="215" y2="76" stroke="#d6ccc0"/>
-                            <text x="8" y="90" font-size="9.5" fill="#ae3112">+ posts() : HasMany</text>
-                            <text x="8" y="103" font-size="9.5" fill="#ae3112">+ accountMetrics() : HasMany</text>
-                            <text x="8" y="116" font-size="9.5" fill="#ae3112">+ syncLogs() / recommendations()</text>
+                        <g transform="translate(232,14)">
+                            <rect width="218" height="130" rx="6" fill="#fff" stroke="#29335c" stroke-width="1.6"/>
+                            <rect width="218" height="23" rx="6" fill="#29335c"/>
+                            <text x="109" y="15.5" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">InstagramAccount</text>
+                            <text x="8" y="38" font-size="9.3" fill="#1c1917">+ ig_user_id, username, name</text>
+                            <text x="8" y="51" font-size="9.3" fill="#1c1917">- access_token : encrypted</text>
+                            <text x="8" y="64" font-size="9.3" fill="#1c1917">+ token_expires_at, is_active</text>
+                            <line x1="0" y1="73" x2="218" y2="73" stroke="#d6ccc0"/>
+                            <text x="8" y="88" font-size="9.3" fill="#ae3112">+ posts() / accountMetrics()</text>
+                            <text x="8" y="101" font-size="9.3" fill="#ae3112">+ syncLogs() / recommendations()</text>
+                            <text x="8" y="114" font-size="9.3" fill="#166534">+ contentPlans() : HasMany</text>
                         </g>
 
                         <!-- Class: AccountMetric & SyncLog -->
-                        <g transform="translate(472,15)">
-                            <rect width="205" height="118" rx="6" fill="#fff" stroke="#669bbc" stroke-width="1.6"/>
-                            <rect width="205" height="24" rx="6" fill="#669bbc"/>
-                            <text x="102" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">AccountMetric / SyncLog</text>
-                            <text x="8" y="40" font-size="9.5" fill="#1c1917">+ date, followers_count, reach</text>
-                            <text x="8" y="53" font-size="9.5" fill="#1c1917">+ views, profile_views, clicks</text>
-                            <text x="8" y="66" font-size="9.5" fill="#1c1917">+ status, posts_synced, message</text>
-                            <line x1="0" y1="76" x2="205" y2="76" stroke="#d6ccc0"/>
-                            <text x="8" y="92" font-size="9.5" fill="#29335c">+ instagramAccount() : BelongsTo</text>
+                        <g transform="translate(476,14)">
+                            <rect width="214" height="114" rx="6" fill="#fff" stroke="#669bbc" stroke-width="1.6"/>
+                            <rect width="214" height="23" rx="6" fill="#669bbc"/>
+                            <text x="107" y="15.5" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">AccountMetric / SyncLog</text>
+                            <text x="8" y="38" font-size="9.3" fill="#1c1917">+ date, followers_count, reach</text>
+                            <text x="8" y="51" font-size="9.3" fill="#1c1917">+ views, profile_views, clicks</text>
+                            <text x="8" y="64" font-size="9.3" fill="#1c1917">+ status, posts_synced, message</text>
+                            <line x1="0" y1="74" x2="214" y2="74" stroke="#d6ccc0"/>
+                            <text x="8" y="92" font-size="9.3" fill="#29335c">+ instagramAccount() : BelongsTo</text>
                         </g>
 
+                        <!-- RIGHT COLUMN: SERVICES -->
                         <!-- Class: DummyAnalyticsService -->
-                        <g transform="translate(702,15)">
-                            <rect width="215" height="218" rx="6" fill="#fef4f1" stroke="#e4572e" stroke-width="1.8"/>
-                            <rect width="215" height="24" rx="6" fill="#e4572e"/>
-                            <text x="107" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">DummyAnalyticsService</text>
-                            <text x="8" y="40" font-size="9.3" fill="#1c1917">+ FORMATS : const array</text>
-                            <text x="8" y="53" font-size="9.3" fill="#1c1917">+ BRAND_HASHTAGS : const</text>
-                            <line x1="0" y1="62" x2="215" y2="62" stroke="#e6dfd6"/>
-                            <text x="8" y="77" font-size="9.3" fill="#29335c">+ getDashboardSummary(days)</text>
-                            <text x="8" y="90" font-size="9.3" fill="#29335c">+ getDailyTrend(days)</text>
-                            <text x="8" y="103" font-size="9.3" fill="#29335c">+ getEnrichedPosts(days)</text>
-                            <text x="8" y="116" font-size="9.3" fill="#29335c">+ getDailyPostMetrics()</text>
-                            <text x="8" y="129" font-size="9.3" fill="#29335c">+ getGroupAnalysis(dim, days)</text>
-                            <text x="8" y="142" font-size="9.3" fill="#29335c">+ getPostingHeatmap(days, fmt)</text>
-                            <text x="8" y="155" font-size="9.3" fill="#29335c">+ classifyCaption(caption)</text>
-                            <text x="8" y="168" font-size="9.3" fill="#29335c">+ setPostCategory(id, catId)</text>
-                            <text x="8" y="181" font-size="9.3" fill="#29335c">+ getRecommendations()</text>
-                            <text x="8" y="194" font-size="9.3" fill="#29335c">+ updateRecommendationStatus()</text>
-                            <text x="8" y="207" font-size="9.3" fill="#57534e">- minMax(val, min, max)</text>
+                        <g transform="translate(718,14)">
+                            <rect width="228" height="148" rx="6" fill="#fef4f1" stroke="#e4572e" stroke-width="1.8"/>
+                            <rect width="228" height="23" rx="6" fill="#e4572e"/>
+                            <text x="114" y="15.5" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">DummyAnalyticsService</text>
+                            <text x="8" y="38" font-size="9.1" fill="#29335c">+ getDashboardSummary(days)</text>
+                            <text x="8" y="50.5" font-size="9.1" fill="#29335c">+ getDailyTrend(days)</text>
+                            <text x="8" y="63" font-size="9.1" fill="#29335c">+ getEnrichedPosts(days)</text>
+                            <text x="8" y="75.5" font-size="9.1" fill="#29335c">+ getGroupAnalysis(dim, days)</text>
+                            <text x="8" y="88" font-size="9.1" fill="#29335c">+ getPostingHeatmap(days, fmt)</text>
+                            <text x="8" y="100.5" font-size="9.1" fill="#29335c">+ classifyCaption(caption)</text>
+                            <text x="8" y="113" font-size="9.1" fill="#29335c">+ setPostCategory(id, catId)</text>
+                            <text x="8" y="125.5" font-size="9.1" fill="#29335c">+ getRecommendations()</text>
+                            <text x="8" y="138" font-size="9.1" fill="#57534e">- minMax(val, min, max)</text>
                         </g>
 
+                        <!-- Class: InstagramGraphService -->
+                        <g transform="translate(718,174)">
+                            <rect width="228" height="92" rx="6" fill="#fff" stroke="#f3a712" stroke-width="1.7"/>
+                            <rect width="228" height="22" rx="6" fill="#f3a712"/>
+                            <text x="114" y="15" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1c1917">InstagramGraphService</text>
+                            <text x="8" y="36" font-size="9.1" fill="#1c1917">+ API_VERSION = 'v22.0'</text>
+                            <line x1="0" y1="43" x2="228" y2="43" stroke="#e6dfd6"/>
+                            <text x="8" y="56" font-size="9.1" fill="#29335c">+ isRealToken(token) : bool</text>
+                            <text x="8" y="69" font-size="9.1" fill="#29335c">+ testConnection(account) : array</text>
+                            <text x="8" y="82" font-size="9.1" fill="#29335c">+ syncAccount(account, svc) : array</text>
+                        </g>
+
+                        <!-- Class: RecommendationEngineService -->
+                        <g transform="translate(718,278)">
+                            <rect width="228" height="78" rx="6" fill="#fef4f1" stroke="#e4572e" stroke-width="1.6"/>
+                            <rect width="228" height="22" rx="6" fill="#e4572e"/>
+                            <text x="114" y="15" text-anchor="middle" font-size="10.2" font-weight="700" fill="#fff">RecommendationEngineService</text>
+                            <text x="8" y="38" font-size="9.1" fill="#29335c">+ generateFromExistingData(svc)</text>
+                            <text x="8" y="52" font-size="9.1" fill="#57534e">- buildCandidates(posts, ...)</text>
+                            <text x="8" y="66" font-size="9.1" fill="#57534e">- findBestTimeSlot(posts)</text>
+                        </g>
+
+                        <!-- Class: GeminiAnalysisService -->
+                        <g transform="translate(718,368)">
+                            <rect width="228" height="78" rx="6" fill="#fef4f1" stroke="#ae3112" stroke-width="1.6"/>
+                            <rect width="228" height="22" rx="6" fill="#ae3112"/>
+                            <text x="114" y="15" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">GeminiAnalysisService</text>
+                            <text x="8" y="38" font-size="9.1" fill="#29335c">+ isConfigured() : bool</text>
+                            <text x="8" y="52" font-size="9.1" fill="#29335c">+ model() : string</text>
+                            <text x="8" y="66" font-size="9.1" fill="#29335c">+ analyze(tab, period, svc, q)</text>
+                        </g>
+
+                        <!-- Class: ContentPlannerService -->
+                        <g transform="translate(718,458)">
+                            <rect width="228" height="104" rx="6" fill="#dcfce7" stroke="#166534" stroke-width="1.6"/>
+                            <rect width="228" height="22" rx="6" fill="#166534"/>
+                            <text x="114" y="15" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">ContentPlannerService</text>
+                            <text x="8" y="37" font-size="9.1" fill="#166534">+ plans(filters) : Collection</text>
+                            <text x="8" y="50" font-size="9.1" fill="#166534">+ save(data, id) : ContentPlan</text>
+                            <text x="8" y="63" font-size="9.1" fill="#166534">+ updateStatus(id, status)</text>
+                            <text x="8" y="76" font-size="9.1" fill="#166534">+ calendarGrid(year, month)</text>
+                            <text x="8" y="89" font-size="9.1" fill="#166534">+ reschedule(id, date, time)</text>
+                        </g>
+
+                        <!-- ROW 2: CORE MODELS -->
                         <!-- Class: Category -->
-                        <g transform="translate(15,180)">
-                            <rect width="190" height="114" rx="6" fill="#fff" stroke="#f3a712" stroke-width="1.6"/>
-                            <rect width="190" height="24" rx="6" fill="#f3a712"/>
-                            <text x="95" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#1c1917">Category</text>
-                            <text x="8" y="40" font-size="9.5" fill="#1c1917">+ name, slug, color : string</text>
-                            <text x="8" y="53" font-size="9.5" fill="#1c1917">+ keywords : array (json)</text>
-                            <line x1="0" y1="64" x2="190" y2="64" stroke="#d6ccc0"/>
-                            <text x="8" y="80" font-size="9.5" fill="#ae3112">+ posts() : HasMany</text>
-                            <text x="8" y="95" font-size="9.5" fill="#ae3112">+ recommendations() : HasMany</text>
+                        <g transform="translate(14,174)">
+                            <rect width="192" height="118" rx="6" fill="#fff" stroke="#f3a712" stroke-width="1.6"/>
+                            <rect width="192" height="23" rx="6" fill="#f3a712"/>
+                            <text x="96" y="15.5" text-anchor="middle" font-size="11" font-weight="700" fill="#1c1917">Category</text>
+                            <text x="8" y="38" font-size="9.3" fill="#1c1917">+ name, slug, color : string</text>
+                            <text x="8" y="51" font-size="9.3" fill="#1c1917">+ keywords : array (json)</text>
+                            <line x1="0" y1="60" x2="192" y2="60" stroke="#d6ccc0"/>
+                            <text x="8" y="75" font-size="9.3" fill="#ae3112">+ posts() : HasMany</text>
+                            <text x="8" y="89" font-size="9.3" fill="#ae3112">+ recommendations() : HasMany</text>
+                            <text x="8" y="103" font-size="9.3" fill="#166534">+ contentPlans() : HasMany</text>
                         </g>
 
                         <!-- Class: Post -->
-                        <g transform="translate(230,180)">
-                            <rect width="215" height="162" rx="6" fill="#fff" stroke="#e4572e" stroke-width="1.8"/>
-                            <rect width="215" height="24" rx="6" fill="#e4572e"/>
-                            <text x="107" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Post</text>
-                            <text x="8" y="40" font-size="9.5" fill="#1c1917">+ ig_media_id, format, caption</text>
-                            <text x="8" y="53" font-size="9.5" fill="#1c1917">+ posted_at, category_locked</text>
-                            <text x="8" y="66" font-size="9.5" fill="#1c1917">+ views, reach, engagement_rate</text>
-                            <line x1="0" y1="76" x2="215" y2="76" stroke="#d6ccc0"/>
-                            <text x="8" y="91" font-size="9.5" fill="#29335c">+ instagramAccount() / category()</text>
-                            <text x="8" y="105" font-size="9.5" fill="#29335c">+ hashtags() : BelongsToMany</text>
-                            <text x="8" y="119" font-size="9.5" fill="#29335c">+ metrics() : HasMany</text>
-                            <text x="8" y="133" font-size="9.5" fill="#29335c">+ latestMetric() : HasOne</text>
-                            <text x="8" y="147" font-size="9.5" fill="#29335c">+ recommendations() : BelongsToMany</text>
+                        <g transform="translate(232,174)">
+                            <rect width="218" height="156" rx="6" fill="#fff" stroke="#e4572e" stroke-width="1.8"/>
+                            <rect width="218" height="23" rx="6" fill="#e4572e"/>
+                            <text x="109" y="15.5" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Post</text>
+                            <text x="8" y="38" font-size="9.3" fill="#1c1917">+ ig_media_id, format, caption</text>
+                            <text x="8" y="51" font-size="9.3" fill="#1c1917">+ posted_at, category_locked</text>
+                            <text x="8" y="64" font-size="9.3" fill="#1c1917">+ views, reach, engagement_rate</text>
+                            <line x1="0" y1="73" x2="218" y2="73" stroke="#d6ccc0"/>
+                            <text x="8" y="88" font-size="9.3" fill="#29335c">+ instagramAccount() / category()</text>
+                            <text x="8" y="101" font-size="9.3" fill="#29335c">+ hashtags() : BelongsToMany</text>
+                            <text x="8" y="114" font-size="9.3" fill="#29335c">+ metrics() : HasMany</text>
+                            <text x="8" y="127" font-size="9.3" fill="#29335c">+ latestMetric() : HasOne</text>
+                            <text x="8" y="140" font-size="9.3" fill="#29335c">+ recommendations() : BelongsToMany</text>
                         </g>
 
                         <!-- Class: Recommendation -->
-                        <g transform="translate(472,180)">
-                            <rect width="205" height="162" rx="6" fill="#fff" stroke="#e4572e" stroke-width="1.8"/>
-                            <rect width="205" height="24" rx="6" fill="#e4572e"/>
-                            <text x="102" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Recommendation</text>
-                            <text x="8" y="40" font-size="9.5" fill="#1c1917">+ format, title, reason, score</text>
-                            <text x="8" y="53" font-size="9.5" fill="#1c1917">+ suggested_day, suggested_hour</text>
-                            <text x="8" y="66" font-size="9.5" fill="#1c1917">+ status, reviewed_by, reviewed_at</text>
-                            <line x1="0" y1="76" x2="205" y2="76" stroke="#d6ccc0"/>
-                            <text x="8" y="91" font-size="9.5" fill="#29335c">+ instagramAccount() / category()</text>
-                            <text x="8" y="105" font-size="9.5" fill="#29335c">+ reviewer() : BelongsTo(User)</text>
-                            <text x="8" y="119" font-size="9.5" fill="#29335c">+ posts() : BelongsToMany</text>
-                            <text x="8" y="133" font-size="9.5" fill="#29335c">+ hashtags() : BelongsToMany</text>
+                        <g transform="translate(476,174)">
+                            <rect width="214" height="156" rx="6" fill="#fff" stroke="#e4572e" stroke-width="1.8"/>
+                            <rect width="214" height="23" rx="6" fill="#e4572e"/>
+                            <text x="107" y="15.5" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Recommendation</text>
+                            <text x="8" y="38" font-size="9.3" fill="#1c1917">+ format, title, reason, score</text>
+                            <text x="8" y="51" font-size="9.3" fill="#1c1917">+ suggested_day, suggested_hour</text>
+                            <text x="8" y="64" font-size="9.3" fill="#1c1917">+ status, reviewed_by, reviewed_at</text>
+                            <line x1="0" y1="73" x2="214" y2="73" stroke="#d6ccc0"/>
+                            <text x="8" y="88" font-size="9.3" fill="#29335c">+ instagramAccount() / category()</text>
+                            <text x="8" y="101" font-size="9.3" fill="#29335c">+ reviewer() : BelongsTo(User)</text>
+                            <text x="8" y="114" font-size="9.3" fill="#29335c">+ posts() : BelongsToMany</text>
+                            <text x="8" y="127" font-size="9.3" fill="#29335c">+ hashtags() : BelongsToMany</text>
                         </g>
 
+                        <!-- ROW 3: METRIC, HASHTAG, CONTENT PLAN, FORMATTER -->
                         <!-- Class: PostMetric -->
-                        <g transform="translate(15,322)">
-                            <rect width="190" height="92" rx="6" fill="#fff" stroke="#669bbc" stroke-width="1.6"/>
-                            <rect width="190" height="24" rx="6" fill="#669bbc"/>
-                            <text x="95" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">PostMetric</text>
-                            <text x="8" y="40" font-size="9.5" fill="#1c1917">+ date, views, reach, likes</text>
-                            <text x="8" y="53" font-size="9.5" fill="#1c1917">+ comments, shares, saves, watch</text>
-                            <line x1="0" y1="62" x2="190" y2="62" stroke="#d6ccc0"/>
-                            <text x="8" y="78" font-size="9.5" fill="#29335c">+ post() : BelongsTo</text>
+                        <g transform="translate(14,322)">
+                            <rect width="192" height="92" rx="6" fill="#fff" stroke="#669bbc" stroke-width="1.6"/>
+                            <rect width="192" height="23" rx="6" fill="#669bbc"/>
+                            <text x="96" y="15.5" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">PostMetric</text>
+                            <text x="8" y="38" font-size="9.3" fill="#1c1917">+ date, views, reach, likes</text>
+                            <text x="8" y="51" font-size="9.3" fill="#1c1917">+ comments, shares, saves, watch</text>
+                            <line x1="0" y1="60" x2="192" y2="60" stroke="#d6ccc0"/>
+                            <text x="8" y="76" font-size="9.3" fill="#29335c">+ post() : BelongsTo</text>
                         </g>
 
                         <!-- Class: Hashtag -->
-                        <g transform="translate(280,362)">
-                            <rect width="185" height="58" rx="6" fill="#fff" stroke="#f3a712" stroke-width="1.6"/>
-                            <rect width="185" height="22" rx="6" fill="#f3a712"/>
-                            <text x="92" y="15" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1c1917">Hashtag</text>
-                            <text x="8" y="36" font-size="9.3" fill="#1c1917">+ name : string (unique)</text>
-                            <text x="8" y="50" font-size="9.3" fill="#29335c">+ posts() / recommendations()</text>
+                        <g transform="translate(232,356)">
+                            <rect width="196" height="62" rx="6" fill="#fff" stroke="#f3a712" stroke-width="1.6"/>
+                            <rect width="196" height="22" rx="6" fill="#f3a712"/>
+                            <text x="98" y="15" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1c1917">Hashtag</text>
+                            <text x="8" y="37" font-size="9.2" fill="#1c1917">+ name : string (unique)</text>
+                            <text x="8" y="51" font-size="9.2" fill="#29335c">+ posts() / recommendations()</text>
+                        </g>
+
+                        <!-- Class: ContentPlan (NEW!) -->
+                        <g transform="translate(454,356)">
+                            <rect width="236" height="148" rx="6" fill="#dcfce7" stroke="#166534" stroke-width="1.8"/>
+                            <rect width="236" height="23" rx="6" fill="#166534"/>
+                            <text x="118" y="15.5" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">ContentPlan</text>
+                            <text x="8" y="38" font-size="9.2" fill="#1c1917">+ title, format, status : enum</text>
+                            <text x="8" y="51" font-size="9.2" fill="#1c1917">+ brief, caption, notes : text</text>
+                            <text x="8" y="64" font-size="9.2" fill="#1c1917">+ hashtags : array · pic : string</text>
+                            <text x="8" y="77" font-size="9.2" fill="#1c1917">+ scheduled_for : datetime</text>
+                            <line x1="0" y1="86" x2="236" y2="86" stroke="#bbf7d0"/>
+                            <text x="8" y="101" font-size="9.2" fill="#166534">+ instagramAccount() : BelongsTo</text>
+                            <text x="8" y="114" font-size="9.2" fill="#166534">+ category() : BelongsTo</text>
+                            <text x="8" y="127" font-size="9.2" fill="#166534">+ statusLabel() : string</text>
+                            <text x="8" y="140" font-size="9.2" fill="#166534">+ isOverdue() : bool</text>
                         </g>
 
                         <!-- Class: IndonesianFormatter -->
-                        <g transform="translate(702,265)">
-                            <rect width="215" height="122" rx="6" fill="#fff" stroke="#29335c" stroke-width="1.5"/>
-                            <rect width="215" height="24" rx="6" fill="#29335c"/>
-                            <text x="107" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">IndonesianFormatter</text>
-                            <text x="8" y="42" font-size="9.3" fill="#29335c">+ compactNumber(val) : string</text>
-                            <text x="8" y="56" font-size="9.3" fill="#29335c">+ number(val) / percent(val)</text>
-                            <text x="8" y="70" font-size="9.3" fill="#29335c">+ dateShort(d) / dateTimeShort(d)</text>
-                            <text x="8" y="84" font-size="9.3" fill="#29335c">+ dayName(isoDay) : string</text>
-                            <text x="8" y="98" font-size="9.3" fill="#29335c">+ hourWindow(hour) : string</text>
+                        <g transform="translate(14,440)">
+                            <rect width="414" height="106" rx="6" fill="#fff" stroke="#29335c" stroke-width="1.5"/>
+                            <rect width="414" height="23" rx="6" fill="#29335c"/>
+                            <text x="207" y="15.5" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">IndonesianFormatter (App\Support)</text>
+                            <text x="10" y="42" font-size="9.3" fill="#29335c">+ compactNumber(val) : string</text>
+                            <text x="10" y="58" font-size="9.3" fill="#29335c">+ number(val) / percent(val) / decimal(val)</text>
+                            <text x="10" y="74" font-size="9.3" fill="#29335c">+ dateShort(d) / dateTimeShort(d) / monthYear(d)</text>
+                            <text x="10" y="90" font-size="9.3" fill="#29335c">+ dayName(isoDay) / hourWindow(hour)</text>
                         </g>
 
                         <!-- Relationships -->
-                        <line x1="337" y1="147" x2="337" y2="180" stroke="#29335c" stroke-width="1.5"/>
-                        <text x="345" y="168" font-size="9" fill="#57534e">1..*</text>
-                        <line x1="445" y1="74" x2="472" y2="74" stroke="#29335c" stroke-width="1.5"/>
-                        <line x1="205" y1="235" x2="230" y2="235" stroke="#29335c" stroke-width="1.5"/>
-                        <line x1="445" y1="260" x2="472" y2="260" stroke="#29335c" stroke-width="1.5"/>
-                        <text x="458" y="253" text-anchor="middle" font-size="9" fill="#57534e">*..*</text>
-                        <line x1="205" y1="365" x2="230" y2="310" stroke="#29335c" stroke-width="1.5"/>
-                        <line x1="337" y1="342" x2="337" y2="362" stroke="#29335c" stroke-width="1.5"/>
-                        <line x1="560" y1="342" x2="465" y2="386" stroke="#29335c" stroke-width="1.5"/>
-                        <line x1="677" y1="180" x2="702" y2="155" stroke="#e4572e" stroke-width="1.4" stroke-dasharray="4 3"/>
+                        <line x1="341" y1="144" x2="341" y2="174" stroke="#29335c" stroke-width="1.5"/>
+                        <text x="350" y="163" font-size="8.8" fill="#57534e">1..*</text>
+                        <line x1="450" y1="70" x2="476" y2="70" stroke="#29335c" stroke-width="1.5"/>
+                        <line x1="206" y1="232" x2="232" y2="232" stroke="#29335c" stroke-width="1.5"/>
+                        <line x1="450" y1="252" x2="476" y2="252" stroke="#29335c" stroke-width="1.5"/>
+                        <text x="463" y="245" text-anchor="middle" font-size="8.8" fill="#57534e">*..*</text>
+                        <line x1="206" y1="365" x2="232" y2="306" stroke="#29335c" stroke-width="1.5"/>
+                        <line x1="330" y1="330" x2="330" y2="356" stroke="#29335c" stroke-width="1.5"/>
+                        <line x1="520" y1="330" x2="428" y2="386" stroke="#29335c" stroke-width="1.5"/>
+                        <!-- ContentPlan <-> ContentPlannerService -->
+                        <line x1="690" y1="490" x2="718" y2="490" stroke="#166534" stroke-width="1.5" stroke-dasharray="4 3"/>
+                        <!-- Models -> Services dependencies -->
+                        <line x1="690" y1="205" x2="718" y2="205" stroke="#f3a712" stroke-width="1.4" stroke-dasharray="4 3"/>
+                        <line x1="690" y1="305" x2="718" y2="305" stroke="#e4572e" stroke-width="1.4" stroke-dasharray="4 3"/>
+                        <line x1="690" y1="95" x2="718" y2="95" stroke="#e4572e" stroke-width="1.4" stroke-dasharray="4 3"/>
                     </svg>
-                    <div class="diagram-caption">Gambar 6.4 — Class Diagram UML Lapisan Domain (Model Eloquent), Service Analitik, dan Utilitas Format.</div>
+                    <div class="diagram-caption">Gambar 6.4 — Class Diagram UML Lengkap: 10 Model Eloquent (termasuk <code>ContentPlan</code>), 5 Service Utama (Analitik, Graph API v22, Rekomendasi Instan, AI Gemini, Perencana Konten), dan Utilitas Format.</div>
                 </div>
 
                 <h3 id="bab-6-6">6.6 Data Flow Diagram (DFD Level 0 &amp; DFD Level 1)</h3>

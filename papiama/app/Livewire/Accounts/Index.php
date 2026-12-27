@@ -114,7 +114,7 @@ class Index extends Component
             ]);
             $this->toastMessage = app(InstagramGraphService::class)->isRealToken($rawToken)
                 ? "Akun @{$this->username} berhasil dihubungkan. Klik 'Tes Koneksi' atau 'Sinkron Sekarang' untuk menarik data asli."
-                : "Akun @{$this->username} berhasil dihubungkan (simulasi — data dummy hanya tersedia untuk @papiama).";
+                : "Akun @{$this->username} berhasil disimpan. Masukkan Access Token Meta (IGAA.../EAA...) untuk menarik data langsung dari Instagram.";
         }
 
         $service->saveAccounts($accounts);
@@ -217,7 +217,7 @@ class Index extends Component
             'status' => 'berhasil',
             'posts_synced' => $isDummyAccount ? 46 : 0,
             'metrics_synced' => $isDummyAccount ? 46 : 0,
-            'message' => 'Sinkronisasi manual (data dummy MySQL)',
+            'message' => 'Sinkronisasi manual',
             'started_at' => $now->copy()->subSeconds(4)->toIso8601String(),
             'finished_at' => $now->toIso8601String(),
         ]);

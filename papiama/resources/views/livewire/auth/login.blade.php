@@ -29,22 +29,22 @@
 
             <div class="grid grid-cols-3 gap-3">
                 <div class="rounded-xl bg-white/10 border border-white/15 p-3.5 backdrop-blur-xs">
-                    <p class="text-xs text-brand-100">Akun</p>
-                    <p class="text-lg font-bold mt-0.5">@papiama</p>
+                    <p class="text-xs text-brand-100">Integrasi</p>
+                    <p class="text-lg font-bold mt-0.5">Meta v22</p>
                 </div>
                 <div class="rounded-xl bg-white/10 border border-white/15 p-3.5 backdrop-blur-xs">
-                    <p class="text-xs text-brand-100">Postingan</p>
-                    <p class="text-lg font-bold mt-0.5">46 Post</p>
+                    <p class="text-xs text-brand-100">Insight</p>
+                    <p class="text-lg font-bold mt-0.5">AI Gemini</p>
                 </div>
                 <div class="rounded-xl bg-white/10 border border-white/15 p-3.5 backdrop-blur-xs">
-                    <p class="text-xs text-brand-100">Metrik</p>
-                    <p class="text-lg font-bold mt-0.5">90 Hari</p>
+                    <p class="text-xs text-brand-100">Workflow</p>
+                    <p class="text-lg font-bold mt-0.5">Planner</p>
                 </div>
             </div>
         </div>
 
         <p class="relative z-10 text-xs text-brand-100/80">
-            Fase 2 Prototipe UI · Data dummy statis JSON
+            Papiama Instagram Analytics · Meta Graph API v22 &amp; Google Gemini AI
         </p>
     </div>
 

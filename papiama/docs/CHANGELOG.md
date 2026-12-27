@@ -14,6 +14,10 @@
   Tabel baru `content_plans` + `ContentPlanSeeder` (9 contoh rencana, tanggal relatif terhadap hari eksekusi).
   **Catatan deploy:** auto-migrate di `api/index.php` tidak menjalankan migrasi ini pada database Neon yang sudah ada —
   lihat [bagian 8](02-fitur/007-perencana-konten.md#8-deployment--migrasi-data-dummy).
+- **Analisis AI (Google Gemini)** (`GeminiAnalysisService`): ringkasan, temuan utama, rekomendasi aksi, dan pertanyaan kustom berbasis data performa aktif pada halaman `/analisis`.
+- **Integrasi Instagram Graph API v22.0** (`InstagramGraphService`): uji koneksi token `IGAA`/`EAA`, sinkronisasi profil, daftar media, insight akun terpisah (*time-series* & *total-value*), insight media, laporan hasil sinkronisasi detail, serta fitur **Reset Data Analitik** pada halaman `/akun`.
+- **Mesin Rekomendasi Instan** (`RecommendationEngineService`): menghasilkan rekomendasi konten langsung dari data postingan aktual di halaman `/rekomendasi`.
+- **Pembaruan Dokumentasi Skripsi & Diagram UML Bab 3**: pembaruan `dokumentasi-skripsi.html`, `dokumentasi-skripsi-papiama.pdf`, serta ekspor ulang PNG HD & SVG (Arsitektur, Use Case Diagram `UC-01`–`UC-12`, Activity Diagram Swimlane, dan Class Diagram UML 10 Model + 5 Service).
 
 ### Diubah
 - Ruang lingkup difokuskan **hanya ke Instagram** ([ADR 005](04-keputusan/005-fokus-instagram.md)):

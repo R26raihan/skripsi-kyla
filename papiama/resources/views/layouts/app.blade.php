@@ -143,14 +143,14 @@
                 @endif
             </nav>
 
-            <!-- Demo Phase Banner -->
-            <div class="p-3 m-3 rounded-xl bg-amber-50/70 border border-amber-200/70 text-xs text-stone-700">
-                <div class="flex items-center gap-1.5 font-semibold text-amber-800 mb-1">
-                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-                    Prototipe Fase 2
+            <!-- Status Badge -->
+            <div class="p-3 m-3 rounded-xl bg-emerald-50/70 border border-emerald-200/70 text-xs text-stone-700">
+                <div class="flex items-center gap-1.5 font-semibold text-emerald-800 mb-1">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    Terhubung Meta API v22
                 </div>
                 <p class="text-[11px] text-stone-600 leading-relaxed">
-                    Data dummy akun <span class="font-medium">@papiama</span> (7 Sep – 5 Des 2026).
+                    Analitik Instagram, rekomendasi instan &amp; perencana konten Papiama.
                 </p>
             </div>
         </aside>

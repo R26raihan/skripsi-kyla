@@ -1,102 +1,122 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg viewBox="0 0 920 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Activity Diagram Swimlane Sinkronisasi dan Tindak Lanjut Rekomendasi" width="920" height="400"><style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }</style><rect x="0" y="0" width="920" height="400" fill="#ffffff"/>
+<svg viewBox="0 0 940 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Activity Diagram Swimlane Sinkronisasi, Analisis AI, Rekomendasi Instan, dan Perencana Konten" width="940" height="500"><style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }</style><rect x="0" y="0" width="940" height="500" fill="#ffffff"/>
                         <defs>
                             <marker id="actArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#29335c"/>
                             </marker>
                         </defs>
                         <!-- 4 Swimlanes -->
-                        <rect x="10" y="10" width="225" height="380" fill="#fff" stroke="#d6ccc0" stroke-width="1.5"/>
-                        <rect x="235" y="10" width="245" height="380" fill="#fcfbf9" stroke="#d6ccc0" stroke-width="1.5"/>
-                        <rect x="480" y="10" width="215" height="380" fill="#fff" stroke="#d6ccc0" stroke-width="1.5"/>
-                        <rect x="695" y="10" width="215" height="380" fill="#fcfbf9" stroke="#d6ccc0" stroke-width="1.5"/>
+                        <rect x="10" y="10" width="225" height="480" fill="#fff" stroke="#d6ccc0" stroke-width="1.5"/>
+                        <rect x="235" y="10" width="255" height="480" fill="#fcfbf9" stroke="#d6ccc0" stroke-width="1.5"/>
+                        <rect x="490" y="10" width="220" height="480" fill="#fff" stroke="#d6ccc0" stroke-width="1.5"/>
+                        <rect x="710" y="10" width="220" height="480" fill="#fcfbf9" stroke="#d6ccc0" stroke-width="1.5"/>
 
                         <!-- Swimlane Headers -->
                         <rect x="10" y="10" width="225" height="32" fill="#29335c"/>
                         <text x="122" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">Admin / Analis</text>
 
-                        <rect x="235" y="10" width="245" height="32" fill="#e4572e"/>
-                        <text x="357" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">Sistem Laravel &amp; Analitik</text>
+                        <rect x="235" y="10" width="255" height="32" fill="#e4572e"/>
+                        <text x="362" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">Sistem Laravel &amp; Services</text>
 
-                        <rect x="480" y="10" width="215" height="32" fill="#f3a712"/>
-                        <text x="587" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c1917">Meta Graph API / Sumber</text>
+                        <rect x="490" y="10" width="220" height="32" fill="#f3a712"/>
+                        <text x="600" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#1c1917">External API (Meta v22 / Gemini)</text>
 
-                        <rect x="695" y="10" width="215" height="32" fill="#669bbc"/>
-                        <text x="802" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">Database MySQL (papiama)</text>
+                        <rect x="710" y="10" width="220" height="32" fill="#669bbc"/>
+                        <text x="820" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Database (PostgreSQL / MySQL)</text>
 
                         <!-- Start Node -->
-                        <circle cx="122" cy="64" r="9" fill="#1c1917"/>
-                        <!-- A1 -->
-                        <rect x="34" y="88" width="176" height="38" rx="14" fill="#fef4f1" stroke="#e4572e" stroke-width="1.5"/>
-                        <text x="122" y="105" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1c1917">Klik "Sinkronisasi Sekarang"</text>
-                        <text x="122" y="119" text-anchor="middle" font-size="9.5" fill="#57534e">(atau jadwal harian 02.00)</text>
+                        <circle cx="122" cy="60" r="9" fill="#1c1917"/>
 
-                        <!-- S1 -->
-                        <rect x="255" y="88" width="205" height="38" rx="14" fill="#fff" stroke="#29335c" stroke-width="1.5"/>
-                        <text x="357" y="105" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1c1917">Dekripsi Token &amp; Validasi Akun</text>
-                        <text x="357" y="119" text-anchor="middle" font-size="9.5" fill="#57534e">is_active = true</text>
+                        <!-- Row 1: Sync -->
+                        <rect x="30" y="82" width="184" height="38" rx="14" fill="#fef4f1" stroke="#e4572e" stroke-width="1.5"/>
+                        <text x="122" y="99" text-anchor="middle" font-size="10.2" font-weight="600" fill="#1c1917">Klik "Sinkronisasi Sekarang"</text>
+                        <text x="122" y="113" text-anchor="middle" font-size="9.2" fill="#57534e">(atau Reset Data Analitik)</text>
 
-                        <!-- M1 -->
-                        <rect x="498" y="88" width="178" height="38" rx="14" fill="#fff" stroke="#f3a712" stroke-width="1.6"/>
-                        <text x="587" y="105" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1c1917">Ambil Profil, Media &amp;</text>
-                        <text x="587" y="119" text-anchor="middle" font-size="9.5" fill="#57534e">Insight Kumulatif / Harian</text>
+                        <rect x="255" y="82" width="215" height="38" rx="14" fill="#fff" stroke="#29335c" stroke-width="1.5"/>
+                        <text x="362" y="99" text-anchor="middle" font-size="10.2" font-weight="600" fill="#1c1917">InstagramGraphService</text>
+                        <text x="362" y="113" text-anchor="middle" font-size="9.2" fill="#57534e">Dekripsi token IGAA/EAA &amp; validasi</text>
+
+                        <rect x="508" y="82" width="184" height="38" rx="14" fill="#fff" stroke="#f3a712" stroke-width="1.6"/>
+                        <text x="600" y="99" text-anchor="middle" font-size="10.2" font-weight="600" fill="#1c1917">Meta Graph API v22.0</text>
+                        <text x="600" y="113" text-anchor="middle" font-size="9.2" fill="#57534e">Profil, Media &amp; Insights (TS + Total)</text>
 
                         <!-- Decision API OK? -->
-                        <polygon points="587,144 630,168 587,192 544,168" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
-                        <text x="587" y="171" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">OK?</text>
+                        <polygon points="600,136 642,158 600,180 558,158" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
+                        <text x="600" y="161" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">OK?</text>
 
                         <!-- Fail branch -> DB sync_logs gagal -->
-                        <rect x="713" y="149" width="178" height="38" rx="12" fill="#fee2e2" stroke="#991b1b" stroke-width="1.4"/>
-                        <text x="802" y="166" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">Catat sync_logs (gagal)</text>
-                        <text x="802" y="180" text-anchor="middle" font-size="9.2" fill="#7f1d1d">Simpan kode error &amp; retry</text>
+                        <rect x="728" y="139" width="184" height="38" rx="12" fill="#fee2e2" stroke="#991b1b" stroke-width="1.4"/>
+                        <text x="820" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">Catat sync_logs (gagal)</text>
+                        <text x="820" y="170" text-anchor="middle" font-size="9" fill="#7f1d1d">Simpan pesan error &amp; tampilkan UI</text>
 
-                        <!-- S2: Parse & Classify -->
-                        <rect x="255" y="206" width="205" height="44" rx="14" fill="#fff" stroke="#29335c" stroke-width="1.5"/>
-                        <text x="357" y="224" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1c1917">Ekstrak #Hashtag &amp; Klasifikasi</text>
-                        <text x="357" y="239" text-anchor="middle" font-size="9.5" fill="#57534e">Lewati jika category_locked = 1</text>
+                        <!-- Row 2: Classify & Upsert -->
+                        <rect x="255" y="196" width="215" height="42" rx="14" fill="#fff" stroke="#29335c" stroke-width="1.5"/>
+                        <text x="362" y="213" text-anchor="middle" font-size="10.2" font-weight="600" fill="#1c1917">Ekstrak #Hashtag &amp; Klasifikasi</text>
+                        <text x="362" y="228" text-anchor="middle" font-size="9.2" fill="#57534e">Lewati jika category_locked = 1</text>
 
-                        <!-- D2: Upsert posts & metrics -->
-                        <rect x="713" y="206" width="178" height="44" rx="12" fill="#f2f4f9" stroke="#29335c" stroke-width="1.5"/>
-                        <text x="802" y="224" text-anchor="middle" font-size="10" font-weight="700" fill="#29335c">Upsert posts, post_metrics,</text>
-                        <text x="802" y="239" text-anchor="middle" font-size="9.3" fill="#57534e">account_metrics &amp; sync_logs</text>
+                        <rect x="728" y="196" width="184" height="42" rx="12" fill="#f2f4f9" stroke="#29335c" stroke-width="1.5"/>
+                        <text x="820" y="213" text-anchor="middle" font-size="10" font-weight="700" fill="#29335c">Upsert posts, post_metrics,</text>
+                        <text x="820" y="228" text-anchor="middle" font-size="9.1" fill="#57534e">account_metrics &amp; sync_logs</text>
 
-                        <!-- S3: Hitung skor & rekomendasi -->
-                        <rect x="255" y="274" width="205" height="44" rx="14" fill="#fef4f1" stroke="#e4572e" stroke-width="1.6"/>
-                        <text x="357" y="292" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ae3112">Hitung Skor Popularitas 0–100</text>
-                        <text x="357" y="307" text-anchor="middle" font-size="9.5" fill="#57534e">&amp; Generate Rekomendasi Rule-Based</text>
+                        <!-- Row 3: Analisis & AI Gemini -->
+                        <rect x="30" y="258" width="184" height="42" rx="14" fill="#fff" stroke="#29335c" stroke-width="1.5"/>
+                        <text x="122" y="275" text-anchor="middle" font-size="10.2" font-weight="600" fill="#1c1917">Buka Analisis &amp; Klik</text>
+                        <text x="122" y="290" text-anchor="middle" font-size="9.2" fill="#57534e">"Analisis AI" / "Generate Rekom."</text>
 
-                        <!-- A2: Analis review -->
-                        <rect x="34" y="274" width="176" height="44" rx="14" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
-                        <text x="122" y="292" text-anchor="middle" font-size="10.5" font-weight="600" fill="#166534">Tinjau Dashboard &amp; Tandai</text>
-                        <text x="122" y="307" text-anchor="middle" font-size="9.5" fill="#166534">Rekomendasi (Diterima/Dibuat)</text>
+                        <rect x="255" y="258" width="215" height="42" rx="14" fill="#fef4f1" stroke="#e4572e" stroke-width="1.6"/>
+                        <text x="362" y="275" text-anchor="middle" font-size="10.2" font-weight="600" fill="#ae3112">Hitung Skor 0–100 &amp; Susun Konteks</text>
+                        <text x="362" y="290" text-anchor="middle" font-size="9.1" fill="#57534e">GeminiAnalysis + RecommendationEngine</text>
 
-                        <!-- D3: Update recommendations -->
-                        <rect x="713" y="334" width="178" height="38" rx="12" fill="#f2f4f9" stroke="#29335c" stroke-width="1.5"/>
-                        <text x="802" y="351" text-anchor="middle" font-size="10" font-weight="700" fill="#29335c">Update recommendations</text>
-                        <text x="802" y="365" text-anchor="middle" font-size="9.2" fill="#57534e">(status, reviewed_by, reviewed_at)</text>
+                        <rect x="508" y="258" width="184" height="42" rx="14" fill="#fef4f1" stroke="#e4572e" stroke-width="1.5"/>
+                        <text x="600" y="275" text-anchor="middle" font-size="10.2" font-weight="600" fill="#ae3112">Google Gemini AI API</text>
+                        <text x="600" y="290" text-anchor="middle" font-size="9.1" fill="#57534e">Ringkasan, Temuan &amp; Aksi (JSON)</text>
+
+                        <!-- Row 4: Save Rec & Review -->
+                        <rect x="728" y="320" width="184" height="42" rx="12" fill="#f2f4f9" stroke="#29335c" stroke-width="1.5"/>
+                        <text x="820" y="337" text-anchor="middle" font-size="10" font-weight="700" fill="#29335c">Simpan recommendations</text>
+                        <text x="820" y="352" text-anchor="middle" font-size="9.1" fill="#57534e">+ relasi post &amp; hashtag referensi</text>
+
+                        <rect x="30" y="320" width="184" height="42" rx="14" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
+                        <text x="122" y="337" text-anchor="middle" font-size="10.2" font-weight="600" fill="#166534">Tinjau Rekomendasi &amp; Buat</text>
+                        <text x="122" y="352" text-anchor="middle" font-size="9.2" fill="#166534">Jadwal di Perencana / Kalender</text>
+
+                        <!-- Row 5: Planner Service & Save ContentPlan -->
+                        <rect x="255" y="384" width="215" height="42" rx="14" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
+                        <text x="362" y="401" text-anchor="middle" font-size="10.2" font-weight="600" fill="#166534">ContentPlannerService</text>
+                        <text x="362" y="416" text-anchor="middle" font-size="9.1" fill="#166534">Normalisasi hashtag, status &amp; kalender</text>
+
+                        <rect x="728" y="384" width="184" height="42" rx="12" fill="#f2f4f9" stroke="#29335c" stroke-width="1.5"/>
+                        <text x="820" y="401" text-anchor="middle" font-size="10" font-weight="700" fill="#29335c">Simpan content_plans &amp;</text>
+                        <text x="820" y="416" text-anchor="middle" font-size="9.1" fill="#57534e">Update status recommendations</text>
 
                         <!-- End Node -->
-                        <circle cx="122" cy="353" r="10" fill="#fff" stroke="#1c1917" stroke-width="2"/>
-                        <circle cx="122" cy="353" r="6" fill="#1c1917"/>
+                        <circle cx="122" cy="458" r="10" fill="#fff" stroke="#1c1917" stroke-width="2"/>
+                        <circle cx="122" cy="458" r="6" fill="#1c1917"/>
 
                         <!-- Arrows -->
-                        <line x1="122" y1="73" x2="122" y2="86" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
-                        <line x1="210" y1="107" x2="253" y2="107" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
-                        <line x1="460" y1="107" x2="496" y2="107" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
-                        <line x1="587" y1="126" x2="587" y2="142" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
-                        <!-- No -->
-                        <line x1="630" y1="168" x2="711" y2="168" stroke="#991b1b" stroke-width="1.5" marker-end="url(#actArr)"/>
-                        <text x="668" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">Gagal</text>
-                        <!-- Yes -->
-                        <path d="M 544 168 L 357 168 L 357 204" fill="none" stroke="#166534" stroke-width="1.5" marker-end="url(#actArr)"/>
-                        <text x="455" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">Berhasil</text>
-                        <!-- S2 -> D2 -->
-                        <line x1="460" y1="228" x2="711" y2="228" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
-                        <!-- D2 -> S3 -->
-                        <path d="M 802 250 L 802 263 L 357 263 L 357 272" fill="none" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
-                        <!-- S3 -> A2 -->
-                        <line x1="255" y1="296" x2="212" y2="296" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
-                        <!-- A2 -> D3 -> End -->
-                        <path d="M 122 318 L 122 332 L 711 332 L 711 353 L 713 353" fill="none" stroke="#29335c" stroke-width="1.4" marker-end="url(#actArr)"/>
-                        <line x1="713" y1="364" x2="134" y2="364" stroke="#29335c" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#actArr)"/>
+                        <line x1="122" y1="69" x2="122" y2="80" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
+                        <line x1="214" y1="101" x2="253" y2="101" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
+                        <line x1="470" y1="101" x2="506" y2="101" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
+                        <line x1="600" y1="120" x2="600" y2="134" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
+                        <!-- Fail -->
+                        <line x1="642" y1="158" x2="726" y2="158" stroke="#991b1b" stroke-width="1.5" marker-end="url(#actArr)"/>
+                        <text x="684" y="152" text-anchor="middle" font-size="9.2" font-weight="700" fill="#991b1b">Gagal</text>
+                        <!-- OK -->
+                        <path d="M 558 158 L 362 158 L 362 194" fill="none" stroke="#166534" stroke-width="1.5" marker-end="url(#actArr)"/>
+                        <text x="462" y="152" text-anchor="middle" font-size="9.2" font-weight="700" fill="#166534">Berhasil</text>
+                        <!-- Classify -> DB -->
+                        <line x1="470" y1="217" x2="726" y2="217" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
+                        <!-- DB -> User Analysis -->
+                        <path d="M 820 238 L 820 248 L 122 248 L 122 256" fill="none" stroke="#29335c" stroke-width="1.4" marker-end="url(#actArr)"/>
+                        <!-- User Analysis -> Service -> Gemini -->
+                        <line x1="214" y1="279" x2="253" y2="279" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
+                        <line x1="470" y1="279" x2="506" y2="279" stroke="#e4572e" stroke-width="1.5" marker-end="url(#actArr)"/>
+                        <!-- Gemini / Service -> Save Recommendations -->
+                        <path d="M 600 300 L 600 310 L 820 310 L 820 318" fill="none" stroke="#29335c" stroke-width="1.4" marker-end="url(#actArr)"/>
+                        <!-- Save Rec -> User Review & Plan -->
+                        <line x1="728" y1="341" x2="216" y2="341" stroke="#29335c" stroke-width="1.5" marker-end="url(#actArr)"/>
+                        <!-- User Plan -> ContentPlannerService -> DB -> End -->
+                        <path d="M 122 362 L 122 405 L 253 405" fill="none" stroke="#166534" stroke-width="1.5" marker-end="url(#actArr)"/>
+                        <line x1="470" y1="405" x2="726" y2="405" stroke="#166534" stroke-width="1.5" marker-end="url(#actArr)"/>
+                        <path d="M 820 426 L 820 458 L 134 458" fill="none" stroke="#29335c" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#actArr)"/>
                     </svg>
